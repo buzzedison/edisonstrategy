@@ -6,13 +6,21 @@ import { Inter, EB_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import NavbarNew from './components/MyNav';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
-import PageTransition from './components/PageTransition';
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import { AuthProvider } from '../lib/authContext';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const garamond = EB_Garamond({ subsets: ['latin'], variable: '--font-garamond' });
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' });
+const garamond = EB_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-garamond',
+});
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.buzzedison.com'),
@@ -77,7 +85,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <AuthProvider>
           <NavbarNew />
           <Cursor />
-          <PageTransition />
           {children}
           <Footer />
         </AuthProvider>

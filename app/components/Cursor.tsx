@@ -78,30 +78,30 @@ export default function Cursor() {
 
   if (!enabled) return null;
 
-  const ringSize = mode === 'link' ? 64 : mode === 'text' ? 4 : 34;
+  const ringSize = mode === 'link' ? 46 : mode === 'text' ? 4 : 28;
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[300] mix-blend-difference">
       <motion.div className="absolute left-0 top-0" style={{ x: rx, y: ry }}>
         <motion.div
-          className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-white"
+          className="-translate-x-1/2 -translate-y-1/2 rounded-full border border-white/85"
           initial={false}
           animate={{
             width: ringSize,
             height: ringSize,
             opacity: visible ? 1 : 0,
-            scale: pressed ? 0.82 : 1,
-            backgroundColor: mode === 'link' ? 'rgba(255,255,255,1)' : 'rgba(255,255,255,0)',
+            scale: pressed ? 0.84 : 1,
+            backgroundColor: mode === 'link' ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0)',
           }}
-          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
         />
       </motion.div>
       <motion.div className="absolute left-0 top-0" style={{ x, y }}>
         <motion.div
           className="-translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
           initial={false}
-          animate={{ width: mode === 'link' ? 0 : 6, height: mode === 'link' ? 0 : 6, opacity: visible && mode !== 'text' ? 1 : 0 }}
-          transition={{ duration: 0.2 }}
+          animate={{ width: mode === 'link' ? 4 : 5, height: mode === 'link' ? 4 : 5, opacity: visible && mode !== 'text' ? 1 : 0 }}
+          transition={{ duration: 0.16 }}
         />
       </motion.div>
     </div>

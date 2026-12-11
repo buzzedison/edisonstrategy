@@ -19,14 +19,14 @@ export default function PageTransition() {
     (href: string) => {
       pending.current = href;
       setPhase('cover');
-      window.setTimeout(() => router.push(href), 620);
+      window.setTimeout(() => router.push(href), 360);
       // if the route never changes (same page, error), lift the curtain anyway
       fallback.current = setTimeout(() => {
         if (pending.current) {
           pending.current = null;
           setPhase('reveal');
         }
-      }, 5000);
+      }, 4500);
     },
     [router]
   );
@@ -53,30 +53,33 @@ export default function PageTransition() {
     if (!pending.current) return;
     pending.current = null;
     clearTimeout(fallback.current);
-    const t = setTimeout(() => setPhase('reveal'), 120);
+    const t = setTimeout(() => setPhase('reveal'), 80);
     return () => clearTimeout(t);
   }, [pathname]);
 
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[250] flex items-center justify-center bg-[#171714]"
-      style={{ borderRadius: '50% 50% 0 0 / 14vh 14vh 0 0', willChange: 'transform' }}
+      className="pointer-events-none fixed inset-0 z-[250] flex items-center justify-center bg-[#141412]"
+      style={{ borderRadius: '50% 50% 0 0 / 10vh 10vh 0 0', willChange: 'transform' }}
       initial={{ y: '102%' }}
       animate={{ y: phase === 'cover' ? '0%' : phase === 'reveal' ? '-102%' : '102%' }}
-      transition={phase === 'hidden' ? { duration: 0 } : { duration: phase === 'cover' ? 0.62 : 0.7, ease: EASE }}
+      transition={phase === 'hidden' ? { duration: 0 } : { duration: phase === 'cover' ? 0.36 : 0.48, ease: EASE }}
       onAnimationComplete={() => {
         if (phase === 'reveal') setPhase('hidden');
       }}
     >
-      <motion.span
-        className="text-[clamp(2rem,6vw,4.5rem)] font-semibold tracking-[-0.05em] text-[#f4f2ec]"
+      <motion.div
+        className="flex items-center gap-3"
         initial={false}
-        animate={{ opacity: phase === 'cover' ? 1 : 0, y: phase === 'cover' ? 0 : phase === 'reveal' ? -16 : 16 }}
-        transition={{ duration: 0.35, delay: phase === 'cover' ? 0.25 : 0 }}
+        animate={{ opacity: phase === 'cover' ? 1 : 0, y: phase === 'cover' ? 0 : phase === 'reveal' ? -12 : 12 }}
+        transition={{ duration: 0.25, delay: phase === 'cover' ? 0.12 : 0 }}
       >
-        BuzzEdison
-      </motion.span>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#d6b676]" />
+        <span className="text-[clamp(1.6rem,4vw,3rem)] font-medium tracking-[-0.04em] text-[#f4f2ec]">
+          Buzz<span className="editorial-serif text-[#d6b676]">Edison</span>
+        </span>
+      </motion.div>
     </motion.div>
   );
 }

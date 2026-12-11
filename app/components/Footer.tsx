@@ -2,14 +2,14 @@
 
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
 const columns = [
   {
     title: 'Work with me',
     links: [
-      { name: 'Services', path: '/services' },
+      { name: 'Founders', path: '/startups' },
+      { name: 'Organisations', path: '/organisations' },
       { name: 'Work', path: '/portfolio' },
       { name: 'Speaking', path: '/speaking' },
     ],
@@ -46,27 +46,34 @@ export default function Footer() {
   if (isSpecializedPage) return null;
 
   return (
-    <footer className="overflow-hidden bg-[#171714] px-5 pb-6 pt-16 text-white sm:px-8 lg:px-12 lg:pt-24">
-      <div className="mx-auto max-w-[92rem]">
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+    <footer className="border-t border-black/15 bg-[#f7f5f0] px-5 py-16 text-[#111111] sm:px-8 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <p className="max-w-lg text-3xl font-semibold leading-[1.1] tracking-[-0.045em] sm:text-4xl">
-              Build a company that can carry itself.
+            <Link href="/" className="font-serif text-2xl tracking-[-0.02em] text-[#111111]">
+              Edison Ade
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-black/60">
+              Founder strategist, operator and Christian thinker. Helping founders build companies that can carry themselves.
             </p>
-            <a href="mailto:ask@buzzedison.com" className="group mt-8 flex w-fit items-center gap-2 text-lg text-white/70 transition-colors hover:text-white">
-              ask@buzzedison.com <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <a
+              href="mailto:ask@buzzedison.com"
+              className="mt-6 inline-flex items-center gap-1.5 border-b border-black/25 pb-0.5 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
+            >
+              ask@buzzedison.com
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
-                <h2 className="text-sm font-medium text-white/45">{col.title}</h2>
-                <ul className="mt-4 space-y-3">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-black/45">{col.title}</h2>
+                <ul className="mt-4 space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.name}>
-                      <Link href={link.path} className="text-base text-white/85 transition-colors hover:text-white">
-                        <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_1px]">{link.name}</span>
+                      <Link href={link.path} className="text-sm text-black/75 transition-colors hover:text-[#111111]">
+                        {link.name}
                       </Link>
                     </li>
                   ))}
@@ -76,24 +83,12 @@ export default function Footer() {
           </nav>
         </div>
 
-        <motion.p
-          aria-hidden
-          initial={{ y: '45%', opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 select-none whitespace-nowrap text-[clamp(3.5rem,18.7vw,21rem)] font-semibold leading-[0.8] tracking-[-0.06em] text-white/[0.92] lg:mt-24"
-          style={{ marginLeft: '-0.04em' }}
-        >
-          Edison Ade
-        </motion.p>
-
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-black/10 pt-6 text-xs text-black/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Edison Ade. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="https://linkedin.com/in/buzzedison" className="transition-colors hover:text-white">LinkedIn</a>
-            <a href="https://twitter.com/buzzedison" className="transition-colors hover:text-white">X</a>
-            <Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link>
+            <a href="https://linkedin.com/in/buzzedison" className="transition-colors hover:text-[#111111]">LinkedIn</a>
+            <a href="https://twitter.com/buzzedison" className="transition-colors hover:text-[#111111]">X</a>
+            <Link href="/privacy" className="transition-colors hover:text-[#111111]">Privacy</Link>
           </div>
         </div>
       </div>

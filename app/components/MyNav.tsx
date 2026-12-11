@@ -8,6 +8,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Building2,
+  Rocket,
   Briefcase,
   CornerDownLeft,
   Gauge,
@@ -23,11 +25,12 @@ import {
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { name: 'Services', path: '/services' },
-  { name: 'Work', path: '/portfolio' },
-  { name: 'Insights', path: '/insights' },
+  { name: 'Founders', path: '/startups' },
+  { name: 'Organisations', path: '/organisations' },
   { name: 'Faith & Leadership', path: '/faith' },
   { name: 'Speaking', path: '/speaking' },
+  { name: 'Work', path: '/portfolio' },
+  { name: 'Insights', path: '/insights' },
   { name: 'About', path: '/about' },
 ];
 
@@ -35,6 +38,8 @@ type Command = { label: string; hint: string; href: string; icon: React.Componen
 
 const commands: Command[] = [
   { label: 'Home', hint: 'Back to the start', href: '/', icon: Home, group: 'Pages' },
+  { label: 'Founders', hint: 'Startup services', href: '/startups', icon: Rocket, group: 'Pages' },
+  { label: 'Organisations', hint: 'Fractional leadership, team training and product builds', href: '/organisations', icon: Building2, group: 'Pages' },
   { label: 'Services', hint: 'Sprint, MVP Builder, Strategy Partner', href: '/services', icon: Layers, group: 'Pages' },
   { label: 'Work', hint: 'Selected projects', href: '/portfolio', icon: Briefcase, group: 'Pages' },
   { label: 'Insights', hint: 'Essays and ideas', href: '/insights', icon: BookOpen, group: 'Pages' },
@@ -49,15 +54,17 @@ const commands: Command[] = [
 
 const tabs = [
   { name: 'Home', path: '/', icon: Home },
-  { name: 'Services', path: '/services', icon: Layers },
+  { name: 'Founders', path: '/startups', icon: Rocket },
+  { name: 'Faith', path: '/faith', icon: Heart },
   { name: 'Insights', path: '/insights', icon: BookOpen },
-  { name: 'About', path: '/about', icon: User },
 ];
 
 const sheetLinks = [
-  { name: 'Work', path: '/portfolio', icon: Briefcase },
-  { name: 'Faith & Leadership', path: '/faith', icon: Heart },
+  { name: 'Organisations', path: '/organisations', icon: Building2 },
   { name: 'Speaking', path: '/speaking', icon: Mic },
+  { name: 'Work', path: '/portfolio', icon: Briefcase },
+  { name: 'About', path: '/about', icon: User },
+  { name: 'Services', path: '/services', icon: Layers },
   { name: 'Scorecard', path: '/founder-scorecard', icon: Gauge },
 ];
 
@@ -187,65 +194,60 @@ export default function Navbar() {
   return (
     <>
       {/* reading progress */}
-      <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[120] h-[3px] origin-left bg-[#171714]" style={{ scaleX: progress }} />
+      <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[120] h-[1.5px] origin-left bg-[#111111]" style={{ scaleX: progress }} />
 
-      {/* desktop island */}
+      {/* desktop editorial header */}
       <motion.header
         initial={false}
-        animate={{ y: barHidden ? -110 : 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none fixed inset-x-0 top-4 z-[100] hidden justify-center px-6 lg:flex"
+        animate={{ y: barHidden ? -72 : 0 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-[100] hidden border-b border-black/10 bg-[#f7f5f0]/95 backdrop-blur-md lg:block"
       >
-        <div className="pointer-events-auto flex items-center gap-1 rounded-full p-2 pl-7 shadow-[0_8px_30px_-12px_rgba(23,23,20,0.35)] ring-1 ring-black/10 backdrop-blur-xl" style={{ backgroundColor: 'rgba(244, 242, 236, 0.9)' }}>
-          <Link href="/" aria-label="BuzzEdison home" className="mr-5 text-xl font-semibold tracking-[-0.04em] text-[#171714] xl:text-2xl">
-            BuzzEdison
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
+          <Link href="/" aria-label="Edison Ade home" className="font-serif text-[22px] tracking-[-0.02em] text-[#111111]">
+            Edison Ade
           </Link>
 
-          <nav aria-label="Primary navigation" className="flex items-center" onMouseLeave={() => setHovered(null)}>
+          <nav aria-label="Primary navigation" className="flex items-center gap-7" onMouseLeave={() => setHovered(null)}>
             {navItems.map((item) => {
               const active = isActive(pathname, item.path);
-              const lit = hovered ? hovered === item.path : active;
               return (
                 <Link
                   key={item.name}
                   href={item.path}
                   aria-current={active ? 'page' : undefined}
-                  onMouseEnter={() => setHovered(item.path)}
-                  onFocus={() => setHovered(item.path)}
-                  onBlur={() => setHovered(null)}
                   className={cn(
-                    'relative rounded-full px-4 py-3 text-[15px] font-medium transition-colors xl:px-5 xl:text-base',
-                    active || lit ? 'text-black' : 'text-black/55'
+                    'relative py-1 text-[13.5px] transition-colors',
+                    active
+                      ? 'font-medium text-[#111111] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-[#111111]'
+                      : 'text-black/55 hover:text-[#111111]'
                   )}
                 >
-                  {lit && (
-                    <motion.span layoutId="nav-pill" transition={spring} className="absolute inset-0 -z-0 rounded-full bg-black/[0.07]" />
-                  )}
-                  <span className="relative">{item.name}</span>
-                  {active && <span aria-hidden className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-black" />}
+                  {item.name}
                 </Link>
               );
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            aria-label="Search the site"
-            aria-keyshortcuts="Control+K Meta+K"
-            className="ml-3 inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm text-black/55 transition-colors hover:bg-black/[0.06] hover:text-black"
-          >
-            <Search className="h-[18px] w-[18px]" />
-            <kbd className="rounded-md bg-black/[0.07] px-1.5 py-0.5 font-sans text-[11px] font-medium text-black/60">{shortcut}</kbd>
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Search the site"
+              aria-keyshortcuts="Control+K Meta+K"
+              className="text-black/45 transition-colors hover:text-[#111111]"
+              title={`Search (${shortcut})`}
+            >
+              <Search className="h-4 w-4" />
+            </button>
 
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#171714] px-6 py-3.5 text-[15px] font-semibold text-white transition-transform active:scale-[0.97] xl:px-7 xl:text-base"
-          >
-            Let&apos;s talk
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#111111] px-4 py-2 text-[13px] font-medium text-[#f7f5f0] transition-colors hover:bg-black/80"
+            >
+              Let&apos;s talk
+            </Link>
+          </div>
         </div>
       </motion.header>
 
@@ -253,12 +255,11 @@ export default function Navbar() {
       <motion.header
         initial={false}
         animate={{ y: barHidden ? -72 : 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{ backgroundColor: 'rgba(244, 242, 236, 0.9)' }}
-        className="fixed inset-x-0 top-0 z-[100] flex h-14 items-center justify-between px-5 backdrop-blur-xl lg:hidden"
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-[100] flex h-14 items-center justify-between border-b border-black/10 bg-[#f7f5f0]/95 px-5 backdrop-blur-md lg:hidden"
       >
-        <Link href="/" aria-label="BuzzEdison home" className="text-lg font-semibold tracking-[-0.04em] text-[#171714]">
-          BuzzEdison
+        <Link href="/" aria-label="Edison Ade home" className="font-serif text-xl tracking-[-0.02em] text-[#111111]">
+          Edison Ade
         </Link>
         <button
           type="button"

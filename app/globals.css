@@ -2,32 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Shared editorial typography for public marketing pages. */
+/* Bespoke editorial typography and quiet surface tokens. */
+:root {
+  --stone: #f7f5f0;
+  --stone-elevated: #ffffff;
+  --stone-deep: #ece8df;
+  --ink: #111111;
+  --ink-soft: #1a1a18;
+  --ink-muted: #59564f;
+  --rule: rgba(17, 17, 17, 0.14);
+}
+
 .page-display {
-  font-family: var(--font-jakarta), var(--font-inter), sans-serif;
-  font-size: clamp(3.1rem, 6vw, 6.25rem);
-  font-weight: 500;
-  line-height: 0.94;
-  letter-spacing: -0.06em;
+  font-family: var(--font-garamond), Georgia, serif;
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
 .section-display {
-  font-family: var(--font-jakarta), var(--font-inter), sans-serif;
-  font-size: clamp(2.45rem, 4.25vw, 4.6rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.052em;
+  font-family: var(--font-garamond), Georgia, serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
 .closing-display {
-  font-family: var(--font-jakarta), var(--font-inter), sans-serif;
-  font-size: clamp(2.7rem, 5.25vw, 5.4rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.058em;
+  font-family: var(--font-garamond), Georgia, serif;
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.editorial-serif {
+  font-family: var(--font-garamond), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.surface-obsidian {
+  background: #141413;
+  color: #f7f5f0;
+}
+
+.surface-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(17, 17, 17, 0.28);
+}
+
+.paper-grain {
+  position: relative;
+}
+
+:focus-visible {
+  outline: 1.5px solid #111111;
+  outline-offset: 3px;
 }
 
 /* 
@@ -622,3 +671,7 @@ body {
 /* custom cursor (desktop, fine pointer only; toggled by <Cursor />) */
 html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role='button'], html.has-cursor label, html.has-cursor summary { cursor: none; }
 html.has-cursor input, html.has-cursor textarea, html.has-cursor select, html.has-cursor [contenteditable='true'] { cursor: text; }
+
+/* Homepage type (ui-ux-pro-max: Cormorant + Montserrat) */
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.font-body { font-family: var(--font-body), system-ui, sans-serif; }

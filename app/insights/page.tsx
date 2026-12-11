@@ -95,7 +95,7 @@ const byline = (post: Post) => post.author || 'Edison Ade';
 function Kicker({ post, light = false }: { post: Post; light?: boolean }) {
   const tag = post.tags?.[0];
   if (!tag) return null;
-  return <p className={cn('text-sm font-medium capitalize italic', light ? 'text-white/60' : 'text-black/50')}>{tag}</p>;
+  return <p className={cn('editorial-serif text-base capitalize', light ? 'text-white' : 'text-black/55')}>{tag}</p>;
 }
 
 function Byline({ post, light = false }: { post: Post; light?: boolean }) {
@@ -111,9 +111,9 @@ function Byline({ post, light = false }: { post: Post; light?: boolean }) {
 }
 
 function Cover({ post, ratio = 'aspect-[3/2]', priority = false, sizes }: { post: Post; ratio?: string; priority?: boolean; sizes: string }) {
-  if (!post.cover_image) return <div className={cn('w-full bg-black/5', ratio)} />;
+  if (!post.cover_image) return <div className={cn('w-full rounded-xl bg-black/5', ratio)} />;
   return (
-    <div className={cn('relative w-full overflow-hidden bg-black/5', ratio)}>
+    <div className={cn('relative w-full overflow-hidden rounded-xl bg-black/5', ratio)}>
       <Image src={post.cover_image} alt="" fill priority={priority} sizes={sizes} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
     </div>
   );
@@ -140,15 +140,15 @@ function Story({ post, headline = 'text-2xl' }: { post: Post; headline?: string 
 function Lead({ post }: { post: Post }) {
   return (
     <article className="group h-full">
-      <Link href={`/insights/${post.slug}`} className="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[#1c1c1c] text-white lg:rounded-[2rem]">
+      <Link href={`/insights/${post.slug}`} className="surface-obsidian flex h-full flex-col overflow-hidden rounded-[1.5rem] text-white lg:rounded-[2rem]">
         <div className="p-7 sm:p-10">
           <Kicker post={post} light />
-          <h2 className="mt-4 text-[clamp(2rem,3.4vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.045em] text-balance">{post.title}</h2>
+          <h2 className="mt-4 text-2xl font-medium leading-[1.12] tracking-[-0.03em] text-balance sm:text-3xl">{post.title}</h2>
           {post.meta_description && <p className="mt-5 line-clamp-3 max-w-xl text-base leading-7 text-white/70">{post.meta_description}</p>}
           <div className="mt-6"><Byline post={post} light /></div>
         </div>
         <div className="mt-auto">
-          <Cover post={post} ratio="aspect-[4/3]" priority sizes="(min-width: 1024px) 44vw, 100vw" />
+          <Cover post={post} ratio="aspect-[4/3] rounded-none" priority sizes="(min-width: 1024px) 44vw, 100vw" />
         </div>
       </Link>
     </article>
@@ -177,7 +177,7 @@ function MiniRow({ post }: { post: Post }) {
 function Banner({ post }: { post: Post }) {
   return (
     <article className="group">
-      <Link href={`/insights/${post.slug}`} className="grid overflow-hidden rounded-[1.5rem] bg-[#1c1c1c] text-white lg:grid-cols-[.8fr_1.2fr] lg:rounded-[2rem]">
+      <Link href={`/insights/${post.slug}`} className="surface-obsidian grid overflow-hidden rounded-[1.5rem] text-white lg:grid-cols-[.8fr_1.2fr] lg:rounded-[2rem]">
         <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
           <Kicker post={post} light />
           <h2 className="mt-4 text-[clamp(1.9rem,3vw,3rem)] font-medium leading-[1.04] tracking-[-0.04em] text-balance">{post.title}</h2>
@@ -185,7 +185,7 @@ function Banner({ post }: { post: Post }) {
           <div className="mt-7"><Byline post={post} light /></div>
         </div>
         <div className="order-first lg:order-last">
-          <Cover post={post} ratio="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px]" sizes="(min-width: 1024px) 60vw, 100vw" />
+          <Cover post={post} ratio="aspect-[16/10] rounded-none lg:aspect-auto lg:h-full lg:min-h-[420px]" sizes="(min-width: 1024px) 60vw, 100vw" />
         </div>
       </Link>
     </article>
@@ -219,18 +219,23 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
 
   const topicClass = (active: boolean) =>
     cn(
-      'whitespace-nowrap border-b-2 pb-1 text-sm font-medium capitalize transition-colors',
-      active ? 'border-[#1c1c1c] text-[#1c1c1c]' : 'border-transparent text-black/55 hover:text-black'
+      'whitespace-nowrap border-b-2 pb-1.5 text-sm font-medium capitalize transition-colors',
+      active ? 'border-black/25 text-[#111111]' : 'border-transparent text-black/55 hover:text-[#111111]'
     );
 
   return (
-    <div className="min-h-screen bg-[#f4f2ec] text-[#1c1c1c] selection:bg-[#1c1c1c] selection:text-white">
+    <div className="min-h-screen bg-[#f7f5f0] text-[#111111] selection:bg-[#111110] selection:text-[#faf9f6]">
       <main>
         {/* masthead */}
         <section className="px-5 pb-6 pt-28 sm:px-8 lg:px-12 lg:pt-32">
-          <div className="mx-auto max-w-[92rem]">
+          <div className="mx-auto max-w-6xl">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.055em]">Insights</h1>
+              <div>
+                <p className="eyebrow mb-4 text-black/50">Essays &amp; Field Notes</p>
+                <h1 className="page-display">
+                  Insights
+                </h1>
+              </div>
               <form action="/insights" method="get" role="search" className="relative w-full lg:max-w-sm">
                 <label htmlFor="insights-search" className="sr-only">Search articles</label>
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/45" />
@@ -240,7 +245,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
                   name="q"
                   defaultValue={search}
                   placeholder="Search articles"
-                  className="w-full rounded-full bg-white py-3.5 pl-11 pr-4 text-sm outline-none ring-1 ring-black/10 transition-shadow placeholder:text-black/40 focus:ring-2 focus:ring-[#1c1c1c]"
+                  className="w-full rounded-full bg-white py-3.5 pl-11 pr-4 text-sm outline-none ring-1 ring-black/10 transition-all placeholder:text-black/40 focus:ring-2 focus:ring-black/20"
                 />
               </form>
             </div>
@@ -271,7 +276,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
         {/* magazine front */}
         {showFront && (
           <section className="px-5 pb-12 pt-6 sm:px-8 lg:px-12 lg:pb-20">
-            <div className="mx-auto max-w-[92rem]">
+            <div className="mx-auto max-w-6xl">
               <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr_1fr] lg:gap-0">
                 <div className="order-2 space-y-12 lg:order-1 lg:pr-8">
                   {left1 && <Story post={left1} />}
@@ -327,7 +332,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
         {/* filtered results and later pages */}
         {!showFront && (
           <section className="px-5 pb-24 pt-6 sm:px-8 lg:px-12 lg:pb-32">
-            <div className="mx-auto max-w-[92rem]">
+            <div className="mx-auto max-w-6xl">
               {gridPosts.length > 0 ? (
                 <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
                   {gridPosts.map((post) => (
@@ -348,7 +353,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
 
         {totalPages > 1 && (
           <section className="px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
-            <nav aria-label="Pagination" className="mx-auto flex max-w-[92rem] items-center justify-between border-t border-black/15 pt-8">
+            <nav aria-label="Pagination" className="mx-auto flex max-w-6xl items-center justify-between border-t border-black/15 pt-8">
               {page > 1 ? (
                 <Link href={buildHref({ page: page - 1, tag, q: search })} className="inline-flex items-center gap-2 text-sm font-semibold">
                   <ArrowLeft className="h-4 w-4" /> Newer

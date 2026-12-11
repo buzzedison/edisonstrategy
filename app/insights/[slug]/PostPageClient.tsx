@@ -225,7 +225,7 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
     const author = post.author || 'Edison Ade';
 
     return (
-        <div className="min-h-screen bg-[#f4f2ec] text-[#1c1c1c] selection:bg-[#1c1c1c] selection:text-white">
+        <div className="min-h-screen bg-[#f7f5f0] text-[#111111] selection:bg-[#111110] selection:text-[#faf9f6]">
             <Script id="structured-data" type="application/ld+json">
                 {JSON.stringify({
                     "@context": "https://schema.org",
@@ -244,29 +244,29 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
             <article>
                 {/* Top: title block with key points, then the cover picture */}
                 <header className="px-5 pb-12 pt-28 sm:px-8 lg:px-12 lg:pb-16 lg:pt-32">
-                    <div className="mx-auto max-w-[92rem]">
-                        <div aria-hidden="true" className="h-3 w-full bg-[#1c1c1c]" />
+                    <div className="mx-auto max-w-6xl">
+                        <div aria-hidden="true" className="h-[2px] w-full bg-gradient-to-r from-[#111111] via-[#111111] to-[#111111]" />
 
                         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_21rem] lg:gap-20">
                             <div>
-                                {post.tags?.[0] && <p className="text-base font-medium capitalize italic text-black/55">{post.tags[0]}</p>}
-                                <h1 className="mt-4 max-w-4xl text-[clamp(1.875rem,3.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-balance">{post.title}</h1>
+                                {post.tags?.[0] && <p className="editorial-serif text-lg capitalize text-black/55">{post.tags[0]}</p>}
+                                <h1 className="mt-4 max-w-4xl text-[clamp(1.95rem,3.5vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.045em] text-balance">{post.title}</h1>
                                 {post.meta_description && (
-                                    <p className="mt-6 max-w-3xl text-lg italic leading-8 text-black/65 sm:text-xl sm:leading-9">{post.meta_description}</p>
+                                    <p className="editorial-serif mt-6 max-w-3xl text-xl leading-8 text-black/68 sm:text-2xl sm:leading-9">{post.meta_description}</p>
                                 )}
                                 <p className="mt-8 text-sm">
-                                    <span className="mr-1.5 italic">by</span>
-                                    <span className="font-bold uppercase tracking-[0.06em]">{author}</span>
+                                    by
+                                    <span className="font-semibold uppercase tracking-[0.08em]">{author}</span>
                                     <span className="text-black/55"> · {post.created_at && formatLongDate(post.created_at)} · {readingTime} min read</span>
                                 </p>
                             </div>
 
                             <aside className={`lg:border-l lg:border-black/15 lg:pl-10 ${headings.length ? '' : 'hidden lg:block'}`} aria-label={headings.length ? 'In this article' : 'Topics'}>
-                                <h2 className="text-xs font-bold uppercase tracking-[0.22em]">{headings.length ? 'In this article' : 'Topics'}</h2>
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-black/55">{headings.length ? 'In this article' : 'Topics'}</h2>
                                 <ul className="mt-6 space-y-5">
                                     {(headings.length ? headings : post.tags || []).map((item) => (
-                                        <li key={item} className="flex gap-3 text-base leading-6 text-black/80">
-                                            <span aria-hidden="true" className="mt-2 h-2 w-2 flex-none bg-[#1c1c1c]" />
+                                        <li key={item} className="flex gap-3 text-base leading-6 text-black/78">
+                                            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#111111]" />
                                             <span className={headings.length ? '' : 'capitalize'}>{item}</span>
                                         </li>
                                     ))}
@@ -276,7 +276,7 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
 
                         {post.cover_image && (
                             <figure className="mt-12 lg:mt-16">
-                                <div className="relative aspect-[16/9] overflow-hidden bg-black/5 lg:aspect-[21/9]">
+                                <div className="relative aspect-[16/9] overflow-hidden rounded-[1.5rem] border border-black/10 bg-black/5 shadow-[0_24px_60px_-28px_rgba(20,20,18,0.28)] lg:aspect-[21/9]">
                                     <Image src={post.cover_image} alt={post.title || ''} fill priority sizes="(min-width: 1472px) 1472px, 100vw" className="object-cover" />
                                 </div>
                             </figure>
@@ -286,7 +286,7 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
 
                 {/* Body: sidebar and reading column */}
                 <div className="px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
-                    <div className="mx-auto grid max-w-[92rem] gap-12 border-t border-black/15 pt-12 lg:grid-cols-[15rem_minmax(0,42rem)_1fr] lg:gap-16 lg:pt-16">
+                    <div className="mx-auto grid max-w-6xl gap-12 border-t border-black/15 pt-12 lg:grid-cols-[15rem_minmax(0,42rem)_1fr] lg:gap-16 lg:pt-16">
                         <aside className="order-2 space-y-8 lg:order-1 lg:sticky lg:top-28 lg:self-start">
                             <div className="flex flex-wrap items-center gap-2">
                                 {post.tags?.map((tag) => (
@@ -314,7 +314,7 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
                                 prose-headings:font-semibold prose-headings:tracking-[-0.035em] prose-headings:text-[#1c1c1c] prose-h2:mb-5 prose-h2:mt-14 prose-h2:text-3xl prose-h3:mt-10 prose-h3:text-2xl
                                 prose-a:text-[#1c1c1c] prose-a:underline prose-a:decoration-black/30 prose-a:underline-offset-4 hover:prose-a:decoration-black
                                 prose-strong:font-semibold prose-strong:text-[#1c1c1c]
-                                prose-blockquote:my-12 prose-blockquote:border-0 prose-blockquote:border-t-4 prose-blockquote:border-[#1c1c1c] prose-blockquote:bg-transparent prose-blockquote:px-0 prose-blockquote:pt-6 prose-blockquote:text-2xl prose-blockquote:font-medium prose-blockquote:not-italic prose-blockquote:leading-snug prose-blockquote:tracking-[-0.02em]
+                                prose-blockquote:my-12 prose-blockquote:border-0 prose-blockquote:border-t-2 prose-blockquote:border-black/25 prose-blockquote:bg-transparent prose-blockquote:px-0 prose-blockquote:pt-6 prose-blockquote:font-serif prose-blockquote:text-2xl prose-blockquote:italic prose-blockquote:leading-snug prose-blockquote:tracking-[-0.01em]
                                 prose-img:my-12 prose-img:w-full
                                 prose-ul:my-8 prose-ul:list-disc prose-ul:pl-6 prose-ol:my-8 prose-ol:list-decimal prose-ol:pl-6 prose-li:mb-3 prose-li:marker:text-[#1c1c1c]
                                 prose-hr:my-16 prose-hr:border-black/15
@@ -332,17 +332,18 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
                                 </div>
                             )}
 
-                            <div className="mt-16 flex flex-col items-start gap-6 rounded-[1.5rem] bg-white p-8 sm:flex-row sm:items-center sm:p-10">
-                                <div className="relative h-24 w-24 flex-none overflow-hidden rounded-full bg-black/5">
+                            <div className="surface-card mt-16 flex flex-col items-start gap-6 rounded-[1.5rem] p-8 sm:flex-row sm:items-center sm:p-10">
+                                <div className="relative h-24 w-24 flex-none overflow-hidden rounded-full ring-2 ring-[#b58d47]/40 bg-black/5">
                                     <Image src="/image/edisonaboutnew.jpg" alt="Edison Ade" fill sizes="96px" className="object-cover" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold tracking-[-0.03em]">Written by Edison Ade</h3>
+                                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black/55">Author</p>
+                                    <h3 className="mt-1 text-xl font-semibold tracking-[-0.03em]">Written by Edison Ade</h3>
                                     <p className="mt-2 text-base leading-7 text-black/65">
                                         I help founders build companies that can think, sell and move without waiting on them.
                                     </p>
-                                    <Link href="/about" className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
-                                        About Edison <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                                    <Link href="/about" className="group mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111]">
+                                        About Edison <ArrowRight className="h-4 w-4 text-black/55 transition-transform group-hover:translate-x-0.5" />
                                     </Link>
                                 </div>
                             </div>
@@ -350,7 +351,7 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
                         <div className="order-3 hidden lg:block" />
                     </div>
 
-                    <div className="mx-auto max-w-[92rem]">
+                    <div className="mx-auto max-w-6xl">
                         <RelatedPosts currentPostId={post.id || 0} tags={post.tags || []} />
 
                         <section aria-labelledby="letter-heading" className="mt-24 grid gap-10 border-t border-black/15 pt-12 lg:grid-cols-2 lg:items-center lg:gap-24">
