@@ -115,7 +115,7 @@ export default function Home() {
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161614] via-[#161614]/70 to-transparent" />
                 <div className="relative p-8 sm:p-12">
                   <p className={kickerDark}>Startup services</p>
-                  <h3 className="font-display mt-3 text-[clamp(2.75rem,5vw,4.5rem)] font-semibold leading-[0.95]">I&rsquo;m a founder</h3>
+                  <h3 className="font-display mt-3 text-[clamp(2.75rem,5vw,4.5rem)] font-semibold leading-[0.95]">For founders</h3>
                   <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">
                     I work with founders who have traction to build companies that can think, sell, and move without waiting on them.
                   </p>
@@ -130,7 +130,7 @@ export default function Home() {
               <Link href="/organisations" className={`${doorBase} items-stretch bg-white ring-1 ring-[#E7E5E4] hover:shadow-[0_18px_40px_-22px_rgba(28,25,23,0.45)] hover:ring-[#A16207]/50`}>
                 <div className="flex flex-1 flex-col justify-between p-8">
                   <div>
-                    <h3 className="font-display text-4xl font-semibold leading-none">I lead an organisation</h3>
+                    <h3 className="font-display text-4xl font-semibold leading-none">For organisations</h3>
                     <p className="mt-4 text-base leading-7 text-[#44403C]">Fractional leadership, team training and product builds.</p>
                   </div>
                   <span className={`${doorArrow} mt-6 bg-[#F5F5F4] group-hover:bg-[#1C1917] group-hover:text-white`}><ArrowUpRight className="h-4 w-4" /></span>

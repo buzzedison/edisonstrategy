@@ -20,7 +20,7 @@ export default function OrganisationsPage() {
         <section className="px-5 pb-20 pt-28 sm:px-8 lg:pb-28 lg:pt-36">
           <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <p className={kicker}>I lead an organisation</p>
+              <p className={kicker}>For organisations</p>
               <h1 className="font-display mt-6 text-[clamp(3rem,6.4vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.025em]">
                 Fractional leadership, team training and product builds.
               </h1>
