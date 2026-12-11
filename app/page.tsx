@@ -67,32 +67,18 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <main>
-        {/* WHO */}
-        <section className="px-5 pb-16 pt-28 sm:px-8 lg:pb-20 lg:pt-32">
-          <div className="mx-auto grid max-w-7xl items-end gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-8">
+        {/* WHO — slim intro */}
+        <section className="px-5 pb-8 pt-24 sm:px-8 lg:pb-10 lg:pt-28">
+          <div className="mx-auto flex max-w-7xl items-center gap-5 sm:gap-7">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-[#E7E5E4] ring-2 ring-[#A16207] ring-offset-4 ring-offset-[#FAFAF9] sm:h-24 sm:w-24">
+              <Image src="/image/edisonmain.jpg" alt="Edison Ade" fill priority sizes="96px" className="object-cover object-[50%_0%] scale-[2.3] origin-[48%_14%]" />
+            </div>
+            <div className="min-w-0">
               <p className={kicker}>Founder strategist · Operator · Christian thinker</p>
-              <h1 className="font-display mt-5 text-[clamp(4.5rem,13vw,12rem)] font-semibold leading-[0.82] tracking-[-0.035em]">
-                Edison Ade
-              </h1>
-              <p className="mt-10 max-w-2xl text-xl leading-9 text-[#44403C]">
+              <h1 className="font-display mt-1 text-5xl font-semibold leading-none tracking-[-0.02em] sm:text-6xl">Edison Ade</h1>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-[#44403C] sm:text-lg">
                 Edison Ade helps founders and leaders stop being the bottleneck, so what they build can carry itself.
               </p>
-            </div>
-            <div className="lg:col-span-4">
-              <div className="relative">
-                <div aria-hidden className="absolute -right-3 -top-3 h-full w-full rounded-[28px] bg-[#A16207] sm:-right-4 sm:-top-4" />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[#E7E5E4]">
-                  <Image
-                    src="/image/edisonmain.jpg"
-                    alt="Edison Ade"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 30vw, 100vw"
-                    className="object-cover object-[50%_12%]"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -104,13 +90,13 @@ export default function Home() {
 
             <div className="mt-10 grid gap-5 lg:grid-cols-3 lg:grid-rows-[repeat(2,minmax(260px,auto))]">
               {/* Door 1 — founders (largest) */}
-              <Link href="/startups" className={`${doorBase} min-h-[460px] flex-col justify-end bg-[#161614] text-white lg:col-span-2 lg:row-span-2`}>
+              <Link href="/startups" className={`${doorBase} min-h-[640px] flex-col justify-end bg-[#161614] sm:min-h-[460px] text-white lg:col-span-2 lg:row-span-2`}>
                 <Image
                   src="/image/crowdpen-tee.jpg"
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 66vw, 100vw"
-                  className="object-cover object-[70%_20%] opacity-55 transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="object-cover object-[62%_0%] opacity-55 sm:object-[70%_20%] transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#161614] via-[#161614]/70 to-transparent" />
                 <div className="relative p-8 sm:p-12">
