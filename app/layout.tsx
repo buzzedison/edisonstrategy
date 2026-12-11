@@ -12,13 +12,11 @@ import { AuthProvider } from '../lib/authContext';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const garamond = EB_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-garamond',
 });
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
 });
 

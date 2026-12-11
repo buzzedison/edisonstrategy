@@ -1,7 +1,7 @@
 import { Cormorant, Montserrat } from 'next/font/google';
 
-export const display = Cormorant({ subsets: ['latin'], weight: ['500', '600', '700'], style: ['normal', 'italic'], variable: '--font-display' });
-export const body = Montserrat({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
+export const display = Cormorant({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-display' });
+export const body = Montserrat({ subsets: ['latin'], variable: '--font-body' });
 
 export const btnPrimary =
   'group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#1C1917] px-7 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#A16207] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A16207]';
