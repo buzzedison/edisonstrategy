@@ -3,15 +3,13 @@
 import { createClient } from '@supabase/supabase-js';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Share2, Twitter, Facebook, Linkedin, Copy, FileText, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Facebook, Linkedin, Twitter } from 'lucide-react';
 import Script from 'next/script';
 import { useState, useEffect } from 'react';
 import ReadingProgress from '../components/ReadingProgress';
 import BookmarkButton from '../components/BookmarkButton';
 import Comments from '../components/Comments';
 import { useAuth } from '../../../lib/authContext';
-import { Button } from "@/components/ui/button";
-import InsightsWithSidebar from '../../components/InsightsWithSidebar';
 
 interface Post {
     id: number;
@@ -26,8 +24,15 @@ interface Post {
     views?: number;
 }
 
+const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+const shareButtonClass =
+    'inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-black/60 transition-colors hover:border-black/40 hover:text-black';
+
 // Social sharing component
 const SocialShare = ({ title, url }: { title: string; url: string }) => {
+    const [copied, setCopied] = useState(false);
     const encodedTitle = encodeURIComponent(title);
     const encodedUrl = encodeURIComponent(url);
 
@@ -40,24 +45,23 @@ const SocialShare = ({ title, url }: { title: string; url: string }) => {
     const copyToClipboard = async () => {
         try {
             await navigator.clipboard.writeText(url);
-            alert('Link copied to clipboard!');
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
         } catch (err) {
             console.error('Failed to copy: ', err);
         }
     };
 
     return (
-        <div className="flex items-center gap-4 py-6 border-t border-b border-gray-100 my-8">
-            <div className="flex items-center gap-2">
-                <Share2 className="h-4 w-4 text-gray-400" />
-                <span className="text-sm font-medium text-gray-500">Share:</span>
-            </div>
-            <div className="flex items-center gap-3">
-                <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-charcoal transition-colors"><Twitter className="h-4 w-4" /></a>
-                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-charcoal transition-colors"><Linkedin className="h-4 w-4" /></a>
-                <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-charcoal transition-colors"><Facebook className="h-4 w-4" /></a>
-                <button onClick={copyToClipboard} className="text-gray-400 hover:text-brand-charcoal transition-colors"><Copy className="h-4 w-4" /></button>
-            </div>
+        <div className="flex flex-wrap items-center gap-3">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/45">Share</span>
+            <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on X" className={shareButtonClass}><Twitter className="h-4 w-4" /></a>
+            <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" className={shareButtonClass}><Linkedin className="h-4 w-4" /></a>
+            <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" className={shareButtonClass}><Facebook className="h-4 w-4" /></a>
+            <button onClick={copyToClipboard} aria-label="Copy link" className={shareButtonClass}>
+                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            </button>
+            {copied && <span className="text-xs text-black/45">Link copied</span>}
         </div>
     );
 };
@@ -65,25 +69,84 @@ const SocialShare = ({ title, url }: { title: string; url: string }) => {
 const FounderScorecardCta = () => (
     <aside
         aria-label="Founder Scorecard"
-        className="mt-14 flex flex-col gap-4 border-y border-gray-200 py-6 sm:flex-row sm:items-center sm:justify-between"
+        className="mt-16 flex flex-col gap-5 border-y border-black/15 py-8 sm:flex-row sm:items-center sm:justify-between"
     >
         <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-muted">
-                Free · Four minutes
-            </p>
-            <p className="mt-1 text-sm leading-6 text-brand-charcoal">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/45">Free · Four minutes</p>
+            <p className="mt-2 text-base leading-7 text-black/70">
                 Find the operating constraint keeping important decisions on your desk.
             </p>
         </div>
         <Link
             href="/founder-scorecard"
-            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-charcoal transition-colors hover:text-brand-gold"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#1c1c1c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-black"
         >
             Take the Founder Scorecard
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
     </aside>
 );
+
+const NewsletterCta = () => {
+    const [email, setEmail] = useState('');
+    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!email) return;
+        setStatus('loading');
+        try {
+            const response = await fetch('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, source: 'insights-article' }),
+            });
+            if (!response.ok) throw new Error('Subscription failed');
+            setStatus('success');
+            setEmail('');
+        } catch {
+            setStatus('error');
+        }
+    };
+
+    return (
+        <section className="rounded-[1.5rem] bg-[#1c1c1c] p-8 text-white sm:p-12 lg:grid lg:grid-cols-[1.1fr_.9fr] lg:items-end lg:gap-16 lg:rounded-[2rem] lg:p-16">
+            <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/40">Weekly insights</p>
+                <h2 className="section-display mt-6 max-w-2xl">Ideas for building beyond yourself.</h2>
+                <p className="mt-6 max-w-xl text-base leading-7 text-white/55">
+                    Founder decisions, business systems, product strategy and growth. One email a week.
+                </p>
+            </div>
+            <div className="mt-10 lg:mt-0">
+                {status === 'success' ? (
+                    <p className="text-lg text-white/80">You&apos;re in. Check your inbox to confirm.</p>
+                ) : (
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+                        <label htmlFor="article-newsletter-email" className="sr-only">Email address</label>
+                        <input
+                            id="article-newsletter-email"
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="Your email"
+                            className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-5 py-3.5 text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-white/50"
+                        />
+                        <button
+                            type="submit"
+                            disabled={status === 'loading'}
+                            className="rounded-full bg-[#f4f2ec] px-6 py-3.5 text-sm font-semibold text-[#1c1c1c] transition-colors hover:bg-white disabled:opacity-60"
+                        >
+                            {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
+                        </button>
+                    </form>
+                )}
+                {status === 'error' && <p className="mt-3 text-sm text-red-300">Something went wrong. Please try again.</p>}
+            </div>
+        </section>
+    );
+};
 
 // Related posts component
 const RelatedPosts = ({ currentPostId, tags }: { currentPostId: number; tags: string[] }) => {
@@ -102,9 +165,11 @@ const RelatedPosts = ({ currentPostId, tags }: { currentPostId: number; tags: st
             );
             const { data, error } = await freshSupabase
                 .from('posts')
-                .select('id, title, slug, cover_image, created_at, tags')
+                .select('id, title, slug, cover_image, created_at, tags, meta_description')
+                .eq('status', 'published')
                 .neq('id', currentPostId)
                 .overlaps('tags', tags)
+                .order('created_at', { ascending: false })
                 .limit(3);
 
             if (!error && data) setRelatedPosts(data as Post[]);
@@ -115,41 +180,42 @@ const RelatedPosts = ({ currentPostId, tags }: { currentPostId: number; tags: st
     if (relatedPosts.length === 0) return null;
 
     return (
-        <section className="mt-24 pt-12 border-t border-gray-200">
-            <div className="flex items-center gap-2 mb-8">
-                <Sparkles className="h-5 w-5 text-brand-gold" />
-                <h2 className="text-2xl font-serif font-bold text-brand-charcoal">Keep Reading</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {relatedPosts.map((post) => (
-                    <Link key={post.id} href={`/insights/${post.slug}`} className="group block">
-                        <div className="bg-white shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 h-full flex flex-col">
-                            {post.cover_image && (
-                                <div className="relative aspect-[16/9] overflow-hidden">
-                                    <Image
-                                        src={post.cover_image}
-                                        alt={post.title}
-                                        fill
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500 filter grayscale group-hover:grayscale-0"
-                                    />
-                                </div>
-                            )}
-                            <div className="p-6 flex-1 flex flex-col">
-                                <div className="mb-3">
-                                    {post.tags?.[0] && (
-                                        <span className="text-[10px] font-bold tracking-wider text-brand-muted uppercase">{post.tags[0]}</span>
-                                    )}
-                                </div>
-                                <h3 className="font-serif font-bold text-lg mb-2 text-brand-charcoal group-hover:text-brand-charcoal transition-colors line-clamp-2">
-                                    {post.title}
-                                </h3>
-                                <div className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-widest text-brand-muted">
-                                    {new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                                </div>
-                            </div>
-                        </div>
+        <section className="px-5 pt-20 sm:px-8 lg:px-12 lg:pt-28">
+            <div className="mx-auto max-w-[92rem] border-t border-black/15 pt-12 lg:pt-16">
+                <div className="flex items-end justify-between gap-6">
+                    <h2 className="section-display">Keep reading</h2>
+                    <Link href="/insights" className="hidden shrink-0 items-center gap-2 text-sm font-semibold sm:inline-flex">
+                        All insights <ArrowRight className="h-4 w-4" />
                     </Link>
-                ))}
+                </div>
+                <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+                    {relatedPosts.map((related) => (
+                        <article key={related.id} className="group">
+                            <Link href={`/insights/${related.slug}`} className="block">
+                                {related.cover_image && (
+                                    <div className="relative aspect-[3/2] overflow-hidden rounded-[1.25rem] bg-black/5">
+                                        <Image
+                                            src={related.cover_image}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                                            className="object-cover grayscale-[12%] transition-transform duration-700 group-hover:scale-[1.03]"
+                                        />
+                                    </div>
+                                )}
+                                <div className="mt-6">
+                                    {related.tags?.[0] && (
+                                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-black/45">{related.tags[0]}</p>
+                                    )}
+                                    <h3 className="mt-3 text-2xl font-medium leading-tight tracking-[-0.035em] text-balance group-hover:underline group-hover:decoration-black/25 group-hover:underline-offset-4">
+                                        {related.title}
+                                    </h3>
+                                    <p className="mt-4 text-xs text-black/45">{formatDate(related.created_at)}</p>
+                                </div>
+                            </Link>
+                        </article>
+                    ))}
+                </div>
             </div>
         </section>
     );
@@ -213,158 +279,182 @@ export default function PostPageClient({ post: initialPost }: { post: Post }) {
         return () => clearTimeout(timer);
     }, [post.slug]);
 
-    const wordCount = post.content?.replace(/<[^>]*>/g, '').split(/\s+/).length || 0;
-    const readingTime = Math.ceil(wordCount / 200);
-    const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://buzzedison.com/insights/${post.slug}`;
+    const wordCount = post.content?.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length || 0;
+    const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+    // Canonical URL keeps server and client markup identical (no hydration mismatch).
+    const currentUrl = `https://www.buzzedison.com/insights/${post.slug}`;
+    const primaryTag = post.tags?.[0];
 
     return (
-        <InsightsWithSidebar
-            headerActions={<BookmarkButton postId={post.id} variant="compact" />}
-        >
-            <div className="min-h-screen bg-background selection:bg-brand-gold/20 selection:text-brand-charcoal">
-                <Script id="structured-data" type="application/ld+json">
-                    {JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "BlogPosting",
-                        "headline": post.title || "",
-                        "description": post.meta_description || "",
-                        "image": post.cover_image || "",
-                        "author": { "@type": "Person", "name": post.author || "Edison Ade" },
-                        "publisher": { "@type": "Organization", "name": "BuzzEdison" },
-                        "datePublished": post.created_at || "",
-                    })}
-                </Script>
+        <div className="min-h-screen bg-[#f4f2ec] text-[#1c1c1c] selection:bg-[#1c1c1c] selection:text-white">
+            <Script id="structured-data" type="application/ld+json">
+                {JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    "headline": post.title || "",
+                    "description": post.meta_description || "",
+                    "image": post.cover_image || "",
+                    "author": { "@type": "Person", "name": post.author || "Edison Ade" },
+                    "publisher": { "@type": "Organization", "name": "BuzzEdison" },
+                    "datePublished": post.created_at || "",
+                })}
+            </Script>
 
-                <ReadingProgress />
+            <ReadingProgress />
 
-                <article className="max-w-3xl mx-auto px-6 py-20 md:py-32">
+            <main>
+                <article>
                     {/* Header */}
-                    <header className="mb-16">
-                        {post.tags && post.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-2 mb-8">
-                                {post.tags.map((tag: string) => (
-                                    <span key={tag} className="px-4 py-1.5 bg-white border border-gray-100 text-brand-muted text-[10px] font-bold uppercase tracking-widest">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        )}
-
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium text-brand-charcoal mb-10 leading-[1.1] tracking-tight">
-                            {post.title}
-                        </h1>
-
-                        <div className="flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-brand-muted border-t border-gray-100 pt-8">
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 overflow-hidden bg-brand-stone relative border border-gray-100">
-                                    <Image src="/image/edisonaboutnew.jpg" alt="Edison Ade" fill className="object-cover grayscale" />
+                    <header className="px-5 pb-12 pt-28 sm:px-8 lg:px-12 lg:pb-16 lg:pt-36">
+                        <div className="mx-auto max-w-[92rem]">
+                            <div className="flex items-center justify-between gap-4">
+                                <Link href="/insights" className="inline-flex items-center gap-2 text-sm font-semibold text-black/60 transition-colors hover:text-black">
+                                    <ArrowLeft className="h-4 w-4" /> All insights
+                                </Link>
+                                <div className="flex items-center gap-2">
+                                    <BookmarkButton postId={post.id} />
+                                    <Link
+                                        href="/bookmarks"
+                                        aria-label="Your saved articles"
+                                        title="Your saved articles"
+                                        className="rounded-full border border-black/15 px-4 py-2 text-xs font-semibold text-black/60 transition-colors hover:border-black/40 hover:text-black"
+                                    >
+                                        Saved
+                                    </Link>
                                 </div>
-                                <span className="text-brand-charcoal">{post.author || "Edison Ade"}</span>
                             </div>
-                            <span className="w-1 h-1 bg-gray-200 rounded-full" />
-                            <time dateTime={post.created_at}>
-                                {post.created_at && new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                            </time>
-                            <span className="w-1 h-1 bg-gray-200 rounded-full" />
-                            <span>{readingTime} min read</span>
+
+                            <div className="mt-14 max-w-5xl lg:mt-20">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/45">
+                                    Insights{primaryTag ? ` · ${primaryTag}` : ''}
+                                </p>
+                                <h1 className="mt-7 break-words text-[clamp(2.4rem,5.2vw,5rem)] font-medium leading-[1] tracking-[-0.05em] text-balance">
+                                    {post.title}
+                                </h1>
+                                {post.meta_description && (
+                                    <p className="mt-8 max-w-3xl text-lg leading-8 text-black/58 sm:text-xl sm:leading-9">
+                                        {post.meta_description}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-black/15 pt-6 text-sm text-black/50">
+                                <div className="flex items-center gap-3">
+                                    <div className="relative h-9 w-9 overflow-hidden rounded-full bg-black/5">
+                                        <Image src="/image/edisonaboutnew.jpg" alt="" fill sizes="36px" className="object-cover grayscale-[12%]" />
+                                    </div>
+                                    <span className="font-semibold text-[#1c1c1c]">{post.author || "Edison Ade"}</span>
+                                </div>
+                                <span className="flex items-center gap-x-3">
+                                    <time dateTime={post.created_at}>{post.created_at && formatDate(post.created_at)}</time>
+                                    <span aria-hidden="true">·</span>
+                                    <span>{readingTime} min read</span>
+                                </span>
+                            </div>
                         </div>
                     </header>
 
                     {/* Featured Image */}
                     {post.cover_image && (
-                        <div className="relative aspect-[21/10] mb-20 overflow-hidden shadow-sm border border-white">
-                            <Image
-                                src={post.cover_image}
-                                alt={post.title || ""}
-                                fill
-                                className="object-cover filter grayscale hover:grayscale-0 transition-all duration-1000"
-                                priority
-                            />
+                        <div className="px-5 sm:px-8 lg:px-12">
+                            <div className="relative mx-auto aspect-[16/10] max-w-[92rem] overflow-hidden rounded-[1.5rem] bg-black/5 sm:aspect-[21/10] lg:rounded-[2rem]">
+                                <Image
+                                    src={post.cover_image}
+                                    alt={post.title || ""}
+                                    fill
+                                    priority
+                                    sizes="(min-width: 1536px) 92rem, 100vw"
+                                    className="object-cover grayscale-[12%]"
+                                />
+                            </div>
                         </div>
                     )}
 
                     {/* Content */}
-                    <div className="prose prose-lg prose-slate max-w-none
-            prose-headings:font-serif prose-headings:font-medium prose-headings:text-brand-charcoal prose-headings:mt-16 prose-headings:mb-8
-            prose-p:text-brand-muted prose-p:leading-[1.9] prose-p:font-light prose-p:mb-10 text-[18px]
-            prose-a:text-brand-charcoal prose-a:underline decoration-brand-gold/40 underline-offset-4 hover:decoration-brand-gold transition-all
-            prose-blockquote:border-l-0 prose-blockquote:bg-white prose-blockquote:py-12 prose-blockquote:px-12 prose-blockquote:not-italic prose-blockquote:text-brand-charcoal prose-blockquote:font-serif prose-blockquote:text-2xl prose-blockquote:leading-relaxed prose-blockquote:my-16 prose-blockquote:border border-gray-50 prose-blockquote:shadow-sm
-            prose-img:shadow-sm prose-img:my-16
-            prose-strong:font-bold prose-strong:text-brand-charcoal
-            prose-ul:list-disc prose-ul:pl-6 prose-ul:my-10 prose-li:text-brand-muted prose-li:mb-4 prose-li:marker:text-brand-gold
-            prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-10
-            prose-hr:border-gray-100 prose-hr:my-20
-          ">
-                        <div dangerouslySetInnerHTML={{ __html: post.content || "" }} />
-                    </div>
-
-                    <FounderScorecardCta />
-
-                    {/* Footer Actions */}
-                    <div className="mt-20">
-                        <SocialShare title={post.title || ""} url={currentUrl} />
-
-                        {/* Admin Controls */}
-                        {user?.email === 'buzzedison@gmail.com' && post.id && (
-                            <div className="flex gap-4 mt-12 p-6 bg-white border border-gray-100 shadow-sm">
-                                <button onClick={refreshPost} className="text-[10px] font-bold uppercase tracking-widest text-green-600 hover:underline">
-                                    {loading ? 'Refreshing...' : 'Refresh Data'}
-                                </button>
-                                <Link href={`/admin/insights/edit/${post.id}`} className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal hover:underline">Edit Post</Link>
+                    <div className="px-5 pt-16 sm:px-8 lg:px-12 lg:pt-24">
+                        <div className="mx-auto max-w-[44rem]">
+                            <div className="prose prose-lg max-w-none break-words text-[1.125rem]
+                                prose-headings:font-medium prose-headings:tracking-[-0.035em] prose-headings:text-[#1c1c1c]
+                                prose-h2:mt-16 prose-h2:text-[2rem] prose-h2:leading-tight prose-h3:mt-12 prose-h3:text-2xl
+                                prose-p:leading-[1.85] prose-p:text-black/70
+                                prose-a:font-medium prose-a:text-[#1c1c1c] prose-a:underline prose-a:decoration-black/25 prose-a:underline-offset-4 hover:prose-a:decoration-black
+                                prose-strong:font-semibold prose-strong:text-[#1c1c1c]
+                                prose-blockquote:my-12 prose-blockquote:border-l-2 prose-blockquote:border-[#1c1c1c] prose-blockquote:pl-6 prose-blockquote:text-[1.375rem] prose-blockquote:font-medium prose-blockquote:not-italic prose-blockquote:leading-snug prose-blockquote:tracking-[-0.02em] prose-blockquote:text-[#1c1c1c]
+                                prose-li:text-black/70 prose-li:marker:text-black/35
+                                prose-img:rounded-[1.25rem]
+                                prose-hr:my-16 prose-hr:border-black/15
+                                prose-code:text-[#1c1c1c] prose-pre:overflow-x-auto prose-pre:rounded-[1rem] prose-pre:bg-[#1c1c1c]
+                                [&_iframe]:max-w-full [&_table]:block [&_table]:overflow-x-auto
+                            ">
+                                <div dangerouslySetInnerHTML={{ __html: post.content || "" }} />
                             </div>
-                        )}
-                    </div>
 
-                    {/* Author Bio (Editorial Style) */}
-                    <div className="mt-24 p-10 bg-white border border-gray-100 flex flex-col md:flex-row items-center gap-10 shadow-sm">
-                        <div className="w-24 h-24 bg-brand-stone overflow-hidden flex-shrink-0 relative border-2 border-white shadow-sm ring-1 ring-gray-100">
-                            <Image src="/image/edisonaboutnew.jpg" alt="Edison Ade" fill className="object-cover grayscale" />
-                        </div>
-                        <div className="text-center md:text-left">
-                            <h3 className="font-serif font-bold text-brand-charcoal text-xl mb-3">Authored by Edison Ade</h3>
-                            <p className="text-brand-muted text-sm leading-relaxed font-light mb-4">
-                                I show founders how to use AI and better systems to grow faster, save time, and build something that lasts.
-                            </p>
-                            <Link href="/about" className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal hover:text-brand-gold transition-colors">
-                                Full Story <ArrowRight className="inline-block ml-1 h-3 w-3" />
-                            </Link>
-                        </div>
-                    </div>
+                            {post.tags && post.tags.length > 0 && (
+                                <div className="mt-14 flex flex-wrap gap-2">
+                                    {post.tags.map((tag: string) => (
+                                        <Link
+                                            key={tag}
+                                            href={`/insights?tag=${encodeURIComponent(tag)}`}
+                                            className="rounded-full border border-black/15 px-4 py-2 text-xs font-semibold capitalize text-black/60 transition-colors hover:border-black/40 hover:text-black"
+                                        >
+                                            {tag}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
 
-                    <RelatedPosts currentPostId={post.id || 0} tags={post.tags || []} />
+                            <FounderScorecardCta />
 
-                    {/* Newsletter CTA - Premium Style */}
-                    <section className="mt-32 text-center bg-brand-charcoal text-white p-16 relative overflow-hidden shadow-xl">
-                        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2" />
-
-                        <div className="relative z-10 max-w-lg mx-auto">
-                            <div className="inline-flex items-center px-4 py-1.5 bg-white/10 border border-white/10 rounded-full text-[10px] font-bold tracking-widest text-white uppercase mb-8">
-                                <Sparkles className="w-3.5 h-3.5 mr-2 text-brand-gold" />
-                                Strategic Updates
+                            <div className="mt-10">
+                                <SocialShare title={post.title || ""} url={currentUrl} />
                             </div>
-                            <h3 className="text-3xl md:text-4xl font-serif font-medium mb-6">Master the System.</h3>
-                            <p className="text-gray-400 mb-10 font-light text-lg">
-                                Weekly insights on AI strategy, growth frameworks, and business architecture.
-                            </p>
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <input
-                                    type="email"
-                                    placeholder="Entry email..."
-                                    className="flex-1 px-6 py-4 bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all"
-                                />
-                                <Button className="bg-white hover:bg-brand-stone text-brand-charcoal font-bold px-8 py-4 h-auto text-[11px] uppercase tracking-widest transition-all rounded-none">
-                                    Subscribe
-                                </Button>
+
+                            {/* Admin Controls */}
+                            {user?.email === 'buzzedison@gmail.com' && post.id && (
+                                <div className="mt-10 flex gap-3 rounded-[1.25rem] bg-white p-5">
+                                    <button onClick={refreshPost} className="rounded-full border border-black/15 px-4 py-2 text-xs font-semibold hover:border-black/40">
+                                        {loading ? 'Refreshing…' : 'Refresh data'}
+                                    </button>
+                                    <Link href={`/admin/insights/edit/${post.id}`} className="rounded-full bg-[#1c1c1c] px-4 py-2 text-xs font-semibold text-white hover:bg-black">
+                                        Edit post
+                                    </Link>
+                                </div>
+                            )}
+
+                            {/* Author Bio */}
+                            <div className="mt-16 flex flex-col gap-6 rounded-[1.5rem] bg-white p-7 sm:flex-row sm:items-center sm:p-9">
+                                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-black/5">
+                                    <Image src="/image/edisonaboutnew.jpg" alt="Edison Ade" fill sizes="80px" className="object-cover grayscale-[12%]" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-black/45">Written by</p>
+                                    <h2 className="mt-2 text-2xl font-medium tracking-[-0.035em]">Edison Ade</h2>
+                                    <p className="mt-2 text-sm leading-6 text-black/58">
+                                        I show founders how to use AI and better systems to grow faster, save time, and build something that lasts.
+                                    </p>
+                                    <Link href="/about" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
+                                        Full story <ArrowRight className="h-4 w-4" />
+                                    </Link>
+                                </div>
                             </div>
                         </div>
-                    </section>
-
-                    <div className="mt-24 pt-24 border-t border-gray-100">
-                        <Comments postSlug={post.slug || ""} />
                     </div>
                 </article>
-            </div>
-        </InsightsWithSidebar>
+
+                <RelatedPosts currentPostId={post.id || 0} tags={post.tags || []} />
+
+                <div className="px-5 pt-20 sm:px-8 lg:px-12 lg:pt-28">
+                    <div className="mx-auto max-w-[92rem]">
+                        <NewsletterCta />
+                    </div>
+                </div>
+
+                <section className="px-5 pb-24 pt-20 sm:px-8 lg:px-12 lg:pb-32 lg:pt-28">
+                    <div className="mx-auto max-w-[44rem]">
+                        <Comments postSlug={post.slug || ""} />
+                    </div>
+                </section>
+            </main>
+        </div>
     );
 }

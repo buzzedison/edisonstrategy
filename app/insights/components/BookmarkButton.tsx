@@ -129,10 +129,10 @@ const BookmarkButton = ({
       onClick={toggleBookmark}
       disabled={isLoading}
       className={cn(
-        "inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-300 disabled:opacity-50",
+        "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-50",
         isBookmarked
-          ? "bg-brand-gold text-white shadow-sm ring-4 ring-brand-gold/10"
-          : "bg-white text-brand-muted border border-gray-100 hover:border-brand-charcoal hover:text-brand-charcoal shadow-sm",
+          ? "border-[#1c1c1c] bg-[#1c1c1c] text-white"
+          : "border-black/15 text-black/60 hover:border-black/40 hover:text-black",
         className
       )}
     >

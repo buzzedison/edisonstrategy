@@ -140,7 +140,7 @@ const Comments = ({ postSlug }: CommentsProps) => {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 px-8 py-3.5 bg-brand-charcoal text-white rounded-xl hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-all text-[11px] font-bold uppercase tracking-widest shadow-sm"
+          className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#1c1c1c] text-white hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-semibold"
         >
           {submitting ? (
             <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -165,7 +165,7 @@ const Comments = ({ postSlug }: CommentsProps) => {
 
   const CommentItem = ({ comment, depth = 0 }: { comment: Comment; depth?: number }) => (
     <div className={`${depth > 0 ? 'ml-6 md:ml-12 mt-6' : 'mb-8'}`}>
-      <div className="bg-white border border-gray-100 rounded-[2rem] p-6 shadow-sm">
+      <div className="rounded-[1.25rem] bg-white p-6">
         {/* Comment Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-4">
@@ -173,7 +173,7 @@ const Comments = ({ postSlug }: CommentsProps) => {
               <User className="h-5 w-5 text-brand-muted" />
             </div>
             <div>
-              <div className="font-serif font-bold text-brand-charcoal">{comment.author_name}</div>
+              <div className="font-semibold text-[#1c1c1c]">{comment.author_name}</div>
               <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-brand-muted">
                 <Calendar className="h-3 w-3" />
                 {formatDate(comment.created_at)}
@@ -224,12 +224,12 @@ const Comments = ({ postSlug }: CommentsProps) => {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-3 mb-8">
-          <MessageCircle className="h-6 w-6 text-brand-gold" />
-          <h3 className="text-2xl font-serif font-bold text-brand-charcoal">Comments</h3>
+          <MessageCircle className="h-6 w-6 text-black/40" />
+          <h3 className="text-3xl font-medium tracking-[-0.04em] text-[#1c1c1c]">Comments</h3>
         </div>
         <div className="animate-pulse space-y-6">
           {[1, 2].map(i => (
-            <div key={i} className="bg-white border border-gray-100 rounded-[2rem] p-8">
+            <div key={i} className="rounded-[1.25rem] bg-white p-8">
               <div className="flex items-center gap-4 mb-4">
                 <div className="h-10 w-10 bg-brand-stone rounded-full"></div>
                 <div className="space-y-2">
@@ -251,26 +251,26 @@ const Comments = ({ postSlug }: CommentsProps) => {
   return (
     <div className="space-y-12">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-100 pb-8">
+      <div className="flex items-center justify-between border-b border-black/15 pb-8">
         <div className="flex items-center gap-3">
-          <MessageCircle className="h-6 w-6 text-brand-gold" />
-          <h3 className="text-2xl font-serif font-bold text-brand-charcoal">
-            Insights ({comments.length})
+          <MessageCircle className="h-6 w-6 text-black/40" />
+          <h3 className="text-3xl font-medium tracking-[-0.04em] text-[#1c1c1c]">
+            Comments ({comments.length})
           </h3>
         </div>
       </div>
 
       {/* Comment Form */}
-      <div className="bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-sm">
+      <div className="rounded-[1.5rem] bg-white p-6 sm:p-10">
         <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal mb-8">Join the Discussion</h4>
         <CommentForm />
       </div>
 
       {/* Comments List */}
       {comments.length === 0 ? (
-        <div className="text-center py-20 bg-brand-stone/30 rounded-[2.5rem] border border-dashed border-gray-200">
+        <div className="text-center py-20 rounded-[1.5rem] border border-dashed border-black/15">
           <MessageCircle className="h-12 w-12 text-gray-200 mx-auto mb-6" />
-          <h4 className="text-xl font-serif font-bold text-brand-charcoal mb-2">No discussion yet</h4>
+          <h4 className="text-xl font-medium tracking-[-0.03em] text-[#1c1c1c] mb-2">No discussion yet</h4>
           <p className="text-brand-muted font-light">Be the first to offer your perspective.</p>
         </div>
       ) : (

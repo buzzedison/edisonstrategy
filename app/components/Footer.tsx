@@ -16,7 +16,6 @@ const links = [
 export default function Footer() {
   const pathname = usePathname();
   const isSpecializedPage =
-    pathname.startsWith('/insights') ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/bookmarks') ||
     pathname.startsWith('/admin') ||

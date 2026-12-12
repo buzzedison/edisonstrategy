@@ -48,7 +48,7 @@ const ReadingProgress = ({ className }: ReadingProgressProps) => {
       {/* Top progress bar */}
       <div
         className={cn(
-          "fixed top-0 left-0 z-50 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300 ease-out",
+          "fixed top-0 left-0 z-[110] h-0.5 bg-[#1c1c1c] transition-[width,opacity] duration-150 ease-out",
           isVisible ? "opacity-100" : "opacity-0",
           className
         )}
@@ -58,7 +58,7 @@ const ReadingProgress = ({ className }: ReadingProgressProps) => {
       {/* Circular progress indicator (optional) */}
       <div
         className={cn(
-          "fixed bottom-8 right-8 z-50 transition-all duration-300 ease-out",
+          "pointer-events-none fixed bottom-8 right-8 z-50 hidden rounded-full bg-[#f4f2ec] shadow-sm transition-all duration-300 ease-out sm:block",
           isVisible && progress > 10 && progress < 95 ? "opacity-100 scale-100" : "opacity-0 scale-75"
         )}
       >
@@ -69,7 +69,7 @@ const ReadingProgress = ({ className }: ReadingProgressProps) => {
             viewBox="0 0 36 36"
           >
             <path
-              className="text-gray-200"
+              className="text-black/10"
               stroke="currentColor"
               strokeWidth="3"
               fill="transparent"
@@ -77,7 +77,7 @@ const ReadingProgress = ({ className }: ReadingProgressProps) => {
             />
             {/* Progress circle */}
             <path
-              className="text-blue-600"
+              className="text-[#1c1c1c]"
               stroke="currentColor"
               strokeWidth="3"
               fill="transparent"
@@ -89,7 +89,7 @@ const ReadingProgress = ({ className }: ReadingProgressProps) => {
           
           {/* Percentage text */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-xs font-semibold text-gray-700">
+            <span className="text-[10px] font-semibold text-[#1c1c1c]">
               {Math.round(progress)}%
             </span>
           </div>

@@ -20,7 +20,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const isSpecializedPage =
-    pathname.startsWith('/insights') ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/bookmarks') ||
     pathname.startsWith('/admin') ||
