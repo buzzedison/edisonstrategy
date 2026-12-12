@@ -1,102 +1,206 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import StatsBand from '@/app/components/StatsBand';
-import { Reveal } from '@/app/components/MotionPrimitives';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
+import { display, body } from '@/app/homeTheme';
 
 const title = 'About Edison Ade · Founder, Operator, Christian Thinker';
-const description = '7 companies built, 7,400+ founders trained. The story and convictions behind Edison\'s work.';
+const description =
+  "7 companies built, 7,400+ founders trained. The story and convictions behind Edison's work.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['Edison Ade', 'entrepreneur', 'business strategist', 'startup operator'],
+  keywords: [
+    'Edison Ade',
+    'entrepreneur',
+    'business strategist',
+    'startup operator',
+  ],
   alternates: { canonical: '/about' },
   openGraph: { title, description, url: '/about', type: 'profile' },
   twitter: { card: 'summary_large_image', title, description },
 };
 
 const record = [
-  { value: '7', label: 'Companies built' },
-  { value: '7,400+', label: 'Founders trained' },
-  { value: '15', label: 'Countries reached' },
+  { index: '01', value: '7', label: 'Companies built' },
+  { index: '02', value: '7,400+', label: 'Founders trained' },
+  { index: '03', value: '15', label: 'Countries reached' },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#f7f5f0] text-[#111111] selection:bg-[#111110] selection:text-[#faf9f6]">
+    <div
+      className={`${display.variable} ${body.variable} min-h-screen bg-white font-body text-[#1C1917] antialiased selection:bg-[#141413] selection:text-white`}
+    >
       <main>
-        <section className="px-5 pb-16 pt-32 sm:px-8 lg:px-12 lg:pb-24 lg:pt-40">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.08fr_.92fr] lg:items-end lg:gap-20">
-            <Reveal>
-              <p className="eyebrow text-black/50">Edison Ade · Founder, operator, Christian thinker</p>
-              <h1 className="page-display mt-7 max-w-5xl">
-                I have spent my career turning ideas into things that{' '}
-                have to work.
-              </h1>
-              <p className="mt-10 max-w-2xl text-lg leading-8 text-black/62">
-                Companies. Products. Programmes. Teams. Work where a clever answer is useless unless people can execute it on Monday.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="relative min-h-[520px] overflow-hidden rounded-[1.5rem] border border-black/10 bg-[#111111] shadow-[0_24px_60px_-28px_rgba(20,20,18,0.3)] lg:min-h-[680px] lg:rounded-[2rem]">
-                <Image src="/image/edisonnew.jpg" alt="Edison Ade" fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-center grayscale-[10%]" />
+        {/* HERO — Swiss-Editorial Split */}
+        <section className="relative w-full border-b border-[#1C1917]/15 pt-14 lg:pt-16">
+          <div className="grid min-h-[580px] w-full lg:min-h-[calc(100svh-4rem)] lg:max-h-[820px] lg:grid-cols-[54%_46%]">
+            <div className="relative z-20 flex flex-col justify-between bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+              <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  About · Edison Ade
+                </span>
+                <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-[#A16207] sm:inline">
+                  Story &amp; Convictions
+                </span>
               </div>
-            </Reveal>
-          </div>
-        </section>
 
-        <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-          <div className="mx-auto max-w-6xl border-y border-black/15">
-            <Reveal className="grid gap-8 py-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:py-20">
-              <div>
-                01
-                <h2 className="section-display mt-2 max-w-lg">Where it started</h2>
+              <div className="relative my-10 lg:my-0 lg:-mr-24 lg:bg-white lg:py-10 lg:pr-12">
+                <h1 className="font-body text-[clamp(2.55rem,4.7vw,4.3rem)] leading-[1.03] tracking-[-0.035em] text-[#1C1917]">
+                  <span className="block font-light">I have spent my career</span>
+                  <span className="block font-light">turning ideas into</span>
+                  <span className="block font-semibold">
+                    things that work.
+                  </span>
+                </h1>
+                <p className="mt-7 max-w-lg text-sm leading-7 text-[#57534E] sm:text-base">
+                  Companies. Products. Programmes. Teams. Work where a clever
+                  answer is useless unless people can execute it on Monday.
+                </p>
               </div>
-              <div className="max-w-2xl space-y-7 text-lg leading-8 text-black/68">
-                <p>Building my own ventures taught me what most advice leaves out. Decisions are made with imperfect information. Systems meet real people. Growth exposes every shortcut you took earlier.</p>
-              </div>
-            </Reveal>
-            <Reveal className="grid gap-8 border-t border-black/15 py-14 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:py-20">
-              <div>
-                02
-                <h2 className="section-display mt-2 max-w-lg">What I do now</h2>
-              </div>
-              <div className="max-w-2xl space-y-7 text-lg leading-8 text-black/68">
-                <p>I partner with founders who have momentum but whose companies still wait on them for every hard call. Together we find the decision underneath the noise, then turn it into a product, operating system or plan the team can carry.</p>
-                <p>I have built 7 companies, trained more than 7,400 founders across 15 countries. Recent work includes Crowdpen, a platform for creators that grew from idea to 1,500 beta users.</p>
-              </div>
-            </Reveal>
-          </div>
-        </section>
 
-        <StatsBand stats={record} title="The record so far" />
-
-        <section className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-          <Reveal>
-            <div className="surface-obsidian mx-auto max-w-6xl rounded-[1.5rem] p-8 text-white sm:p-12 lg:flex lg:items-end lg:justify-between lg:gap-20 lg:rounded-[2rem] lg:p-20">
-              <div>
-                <p className="eyebrow text-white/55">What I believe</p>
-                <div className="mt-7 max-w-2xl space-y-6 text-lg leading-8 text-white/70">
-                  <p>I am a follower of Jesus, and my faith shapes how I see this work. Scripture is full of leaders who learned they could not carry everything alone, from Moses taking Jethro&rsquo;s advice to Paul entrusting the work to others who would teach others. I believe leaders are called to multiply, not to hoard.</p>
-                  <p>That conviction also drives my work in apologetics and Christian leadership. I write and speak for thinking people who want honest answers on faith, work and calling.</p>
-                </div>
-                <h2 className="closing-display mt-12 max-w-4xl">
-                  A founder should remain important without remaining the{' '}
-                  bottleneck.
-                </h2>
-              </div>
-              <div className="mt-10 flex shrink-0 flex-col gap-4 lg:mt-0">
-                <Link href="/contact" className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#f4f2ec] px-7 py-4 text-sm font-semibold text-[#111111] transition-all hover:bg-white active:scale-[0.97]">
-                  Bring me the problem <ArrowRight className="h-4 w-4 text-black/55 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link href="/faith" className="inline-flex w-fit items-center gap-2 px-1 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white">
-                  Faith &amp; Leadership <ArrowUpRight className="h-4 w-4 text-white" />
-                </Link>
+              <div className="border-t border-[#1C1917]/10 pt-5 text-[11px] uppercase tracking-[0.18em] text-[#78716C]">
+                Founder strategist · Operator · Christian thinker
               </div>
             </div>
-          </Reveal>
+
+            <div className="relative z-10 min-h-[440px] overflow-hidden bg-[#141413] lg:min-h-0">
+              <Image
+                src="/image/edisonnew.jpg"
+                alt="Edison Ade"
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-center grayscale contrast-[1.08] brightness-[0.94]"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141413]/70 via-transparent to-black/10"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                  Edison Ade
+                </p>
+                <p className="mt-1 text-xs text-white/85">
+                  7 companies built · 7,400+ founders trained
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Architectural Record Strip */}
+          <dl className="grid grid-cols-1 gap-px border-t border-[#1C1917]/15 bg-[#1C1917]/15 sm:grid-cols-3">
+            {record.map((item) => (
+              <div key={item.label} className="bg-[#FAFAF9] px-6 py-8 sm:px-10">
+                <span className="text-[10px] font-semibold tabular-nums tracking-[0.22em] text-[#A8A29E]">
+                  {item.index}
+                </span>
+                <dt className="font-body mt-2 text-4xl font-semibold tracking-[-0.03em] text-[#1C1917]">
+                  {item.value}
+                </dt>
+                <dd className="mt-1.5 text-xs uppercase tracking-[0.16em] text-[#57534E]">
+                  {item.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* STORY */}
+        <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-7xl border-y border-[#1C1917]/15">
+            <div className="grid gap-8 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
+              <div className="lg:col-span-4">
+                <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-[#A16207]">
+                  01
+                </span>
+                <h2 className="font-body mt-3 text-3xl font-light tracking-[-0.03em] text-[#1C1917]">
+                  Where it <span className="font-semibold">started</span>
+                </h2>
+              </div>
+              <div className="max-w-2xl space-y-6 text-base leading-8 text-[#57534E] lg:col-span-8">
+                <p>
+                  Building my own ventures taught me what most advice leaves
+                  out. Decisions are made with imperfect information. Systems
+                  meet real people. Growth exposes every shortcut you took
+                  earlier.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-8 border-t border-[#1C1917]/15 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
+              <div className="lg:col-span-4">
+                <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-[#A16207]">
+                  02
+                </span>
+                <h2 className="font-body mt-3 text-3xl font-light tracking-[-0.03em] text-[#1C1917]">
+                  What I do <span className="font-semibold">now</span>
+                </h2>
+              </div>
+              <div className="max-w-2xl space-y-6 text-base leading-8 text-[#57534E] lg:col-span-8">
+                <p>
+                  I partner with founders who have momentum but whose companies
+                  still wait on them for every hard call. Together we find the
+                  decision underneath the noise, then turn it into a product,
+                  operating system or plan the team can carry.
+                </p>
+                <p>
+                  I have built 7 companies, trained more than 7,400 founders
+                  across 15 countries. Recent work includes Crowdpen, a platform
+                  for creators that grew from idea to 1,500 beta users.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* WHAT I BELIEVE */}
+        <section className="bg-[#141413] px-5 py-24 text-white sm:px-8 lg:py-32">
+          <div className="mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                03 · What I Believe
+              </p>
+              <div className="mt-7 space-y-6 text-base leading-8 text-white/75">
+                <p>
+                  I am a follower of Jesus, and my faith shapes how I see this
+                  work. Scripture is full of leaders who learned they could not
+                  carry everything alone, from Moses taking Jethro&rsquo;s
+                  advice to Paul entrusting the work to others who would teach
+                  others. I believe leaders are called to multiply, not to
+                  hoard.
+                </p>
+                <p>
+                  That conviction also drives my work in apologetics and
+                  Christian leadership. I write and speak for thinking people
+                  who want honest answers on faith, work and calling.
+                </p>
+              </div>
+              <h2 className="font-body mt-12 border-l-2 border-[#E0B04A] pl-6 text-2xl font-light leading-snug tracking-[-0.025em] text-white sm:text-4xl">
+                A founder should remain important without remaining the{' '}
+                <span className="font-semibold">bottleneck.</span>
+              </h2>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-6">
+              <Link
+                href="/contact"
+                className="group inline-flex min-h-[48px] items-center gap-3 border border-white/25 bg-white px-7 text-xs font-semibold uppercase tracking-[0.18em] text-[#141413] transition-colors duration-200 hover:border-[#E0B04A] hover:bg-[#E0B04A]"
+              >
+                Bring me the problem
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/faith"
+                className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 underline decoration-[#E0B04A] decoration-2 underline-offset-[6px] transition-colors hover:text-white"
+              >
+                Faith &amp; Leadership
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
     </div>

@@ -1,463 +1,626 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import NewsletterInline from '@/app/components/NewsletterInline';
-import BottleneckGraphic from '@/app/components/graphics/BottleneckGraphic';
-import JethroTree from '@/app/components/graphics/JethroTree';
-import MethodRail from '@/app/components/graphics/MethodRail';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getLandingPageContent } from '@/lib/landingPage';
-import { display, body, btnPrimary, btnGold, textLink, kicker, kickerDark, h2 } from '@/app/homeTheme';
-
-const goals = [
-  { number: '01', title: 'Stop being the bottleneck', meta: 'Founder Scorecard · 4 min, free', href: '/founder-scorecard' },
-  { number: '02', title: 'Know what to do next', meta: 'Accelerator Sprint · 4 weeks', href: '/services' },
-  { number: '03', title: 'Build the right product', meta: 'MVP Builder · 8 weeks', href: '/services' },
-  { number: '04', title: 'Let your team decide', meta: 'Strategy Partner · 12 weeks', href: '/services' },
-];
-
-const audiences = [
-  {
-    number: '01',
-    title: 'The founder bottleneck',
-    description: 'Your company cannot move quickly without you approving every hard call.',
-  },
-  {
-    number: '02',
-    title: 'The growth question',
-    description: 'You have several possible opportunities but no clear 90-day priority.',
-  },
-  {
-    number: '03',
-    title: 'The product decision',
-    description: 'You need to build the right product before spending on the wrong one.',
-  },
-];
+import { display, body } from '@/app/homeTheme';
+import CarryLedger from './CarryLedger';
 
 const offers = [
   {
     number: '01',
-    name: 'Accelerator Sprint',
-    timing: 'Flagship · Four weeks',
-    forWhom: 'For founders with traction, too many priorities, and no clear answer to “what now?”',
-    description: 'We identify the constraint holding the business back and turn it into one focused 90-day execution plan.',
+    nameLight: 'Accelerator',
+    nameBold: 'Sprint',
+    timing: '4 weeks',
+    forWhom: 'When you’re torn between ideas or priorities and need one clear direction.',
+    description:
+      'We pressure-test the opportunity, pick the one bet worth making first, and map the next 90 days around it so your team stops circling.',
+    outcome: 'One agreed constraint and a 90-day plan your team can execute.',
+    cta: 'Start with a Sprint',
     href: '/contact?service=accelerator-sprint',
+    featured: false,
   },
   {
     number: '02',
-    name: 'MVP Builder',
-    timing: 'Typically eight weeks',
-    forWhom: 'For founders who know what must be built but need help shipping it.',
-    description: 'We turn the business case into a focused product real customers can use, test, and pay for.',
+    nameLight: 'MVP',
+    nameBold: 'Builder',
+    timing: 'Usually 8 weeks',
+    forWhom: 'When you know what must be built and need it shipped without burning runway.',
+    description:
+      'We design and build the smallest version of your website or app that a real customer can use, test, and pay for—scoped from the business case, not a feature wish list.',
+    outcome: 'A working product in customers’ hands, ready to learn from.',
+    cta: 'Discuss a build',
     href: '/contact?service=mvp-builder',
+    featured: true,
   },
   {
     number: '03',
-    name: 'Strategy Partner',
-    timing: 'Selective · Twelve weeks',
-    forWhom: 'For established founders whose company returns to them for every hard decision.',
-    description: 'An operating partnership that transfers judgment into the team and reduces founder dependency.',
+    nameLight: 'Strategy',
+    nameBold: 'Partner',
+    timing: '12 weeks · Selective',
+    forWhom: 'When traction is real, but every hard decision still lands back on your desk.',
+    description:
+      'We meet every week to work through live trade-offs, decide which calls your team can own without you, and build operating rhythms that hold.',
+    outcome: 'Decision-making transferred to your team and room back on your calendar.',
+    cta: 'Apply for partnership',
     href: '/contact?service=strategy-partner',
+    featured: false,
   },
 ];
 
-const method = [
-  {
-    number: '01',
-    title: 'Find the constraint',
-    description: 'The one issue making everything else harder.',
-  },
+const credentials = [
+  { index: '01', value: '7', label: 'Companies built' },
+  { index: '02', value: '1,500', label: 'Writers in the Crowdpen beta' },
+  { index: '03', value: '7,400+', label: 'Founders & operators trained' },
+  { index: '04', value: '15', label: 'Countries reached' },
+];
+
+const selectedWork = [
   {
     number: '02',
-    title: 'Make the trade-off',
-    description: 'What matters now, and what deliberately waits.',
+    title: 'My Centre Office',
+    tag: 'Bloop Global · Web product',
+    description:
+      'A fast, conversion-focused workspace platform built to turn enquiries into bookings.',
+    src: '/image/work/bloop-mycentreoffice.png',
+    alt: 'My Centre Office website built by Bloop Global',
+    href: 'https://bloopglobal.com',
+    linkLabel: 'bloopglobal.com',
   },
   {
     number: '03',
-    title: 'Build the system',
-    description: 'Strategy, product, workflow or rhythm your team can run.',
-  },
-  {
-    number: '04',
-    title: 'Stay close to reality',
-    description: 'We keep going until the system holds under pressure.',
+    title: 'Taskwit',
+    tag: 'Executive Director · Learning platform',
+    description:
+      'Leadership and applied digital-skills training built for teams that need practical capability, not theory.',
+    src: '/image/work/taskwit-platform.png',
+    alt: 'Taskwit leadership training platform',
+    href: 'https://taskwit.co',
+    linkLabel: 'taskwit.co',
   },
 ];
 
 export const metadata = {
   title: 'Startup Services',
+  description:
+    'Strategy, product builds, and operating systems for founders who want to ship what matters and stop being the bottleneck.',
   alternates: { canonical: '/startups' },
 };
 
 export default async function StartupsPage() {
-  const content = await getLandingPageContent();
-  const portraitSrc = content.hero.portraitImageUrl || '/image/edisonaboutnew.jpg';
-  const cmsStats = content.trustBarStats.filter((stat) => !/capital|raised/i.test(stat.label)).slice(0, 3);
-  const stats = cmsStats.length
-    ? cmsStats
-    : [
-        { value: '7', label: 'Companies built' },
-        { value: '7,400+', label: 'Founders trained' },
-        { value: '15', label: 'Countries reached' },
-      ];
+  const { hero, seo } = await getLandingPageContent();
+  const portraitSrc = hero.portraitImageUrl || '/image/edisonaboutnew.jpg';
+  const portraitAlt = hero.portraitAlt || seo.personName;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: content.seo.personName,
-    url: content.seo.websiteUrl,
-    sameAs: content.seo.socialLinks,
-    jobTitle: content.seo.jobTitle,
-    worksFor: { '@type': 'Organization', name: content.seo.organizationName },
-    description: content.seo.description,
+    name: seo.personName,
+    url: seo.websiteUrl,
+    sameAs: seo.socialLinks,
+    jobTitle: seo.jobTitle,
+    worksFor: { '@type': 'Organization', name: seo.organizationName },
+    description: seo.description,
   };
 
   return (
-    <div className={`${display.variable} ${body.variable} min-h-screen bg-[#FAFAF9] font-body text-[#1C1917] antialiased selection:bg-[#A16207] selection:text-white`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <div
+      className={`${display.variable} ${body.variable} min-h-screen bg-white font-body text-[#1C1917] antialiased selection:bg-[#141413] selection:text-white`}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
 
       <main>
-        {/* CHAPTER 1 — HERO */}
-        <section className="px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-7">
-                <p className={kicker}>Founder Strategist &amp; Operator</p>
-                <h1 className="font-display mt-6 text-[clamp(3.1rem,7vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.025em]">
-                  Your business has outgrown guesswork.
-                </h1>
-                <p className="mt-8 max-w-xl text-lg leading-8 text-[#44403C]">
-                  I work with founders who have traction to build companies that can think, sell, and move without waiting on them.
-                </p>
-
-                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                  <Link href="/founder-scorecard" className={btnPrimary}>
-                    Find your bottleneck (4 min)
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-                  <Link href="/services" className={textLink}>
-                    See how I work
-                  </Link>
-                </div>
-
-                <dl className="mt-14 grid max-w-xl grid-cols-3 gap-6">
-                  {stats.map((stat) => (
-                    <div key={stat.label} className="border-l-2 border-[#A16207] pl-4">
-                      <dt className="font-display text-4xl font-semibold tabular-nums leading-none sm:text-5xl">{stat.value}</dt>
-                      <dd className="mt-2 text-sm text-[#44403C]">{stat.label}</dd>
-                    </div>
-                  ))}
-                </dl>
+        {/* HERO — Swiss-Editorial Split */}
+        <section className="relative w-full border-b border-[#1C1917]/15 pt-14 lg:pt-16">
+          <div className="grid min-h-[600px] w-full lg:min-h-[calc(100svh-4rem)] lg:max-h-[820px] lg:grid-cols-[54%_46%]">
+            {/* Left crisp white editorial column */}
+            <div className="relative z-20 flex flex-col justify-between bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+              <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  01 / For Founders · Startup Services
+                </span>
+                <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-[#A16207] sm:inline">
+                  The Carry System
+                </span>
               </div>
 
-              <figure className="lg:col-span-5">
-                <div className="relative">
-                  <div aria-hidden className="absolute -right-4 -top-4 h-full w-full rounded-[28px] bg-[#A16207] sm:-right-5 sm:-top-5" />
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#E7E5E4]">
-                    <Image
-                      src={portraitSrc}
-                      alt="Edison Ade, founder, operator and strategy partner"
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="object-cover object-[55%_18%]"
-                    />
-                  </div>
+              <div className="relative my-10 lg:my-0 lg:-mr-24 lg:bg-white lg:py-10 lg:pr-12">
+                <h1 className="font-body text-[clamp(2.85rem,5.4vw,4.9rem)] leading-[1.02] tracking-[-0.035em] text-[#1C1917]">
+                  <span className="block font-light">I build products</span>
+                  <span className="block font-light">and systems</span>
+                  <span className="block font-semibold">with founders.</span>
+                </h1>
+
+                <div className="mt-7 max-w-lg space-y-3.5 text-sm leading-7 text-[#57534E] sm:text-base">
+                  <p>
+                    I co-founded{' '}
+                    <a
+                      href="https://crowdpen.co"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-4 transition-colors hover:text-[#A16207]"
+                    >
+                      Crowdpen
+                    </a>{' '}
+                    so writers could publish and earn from their work—1,500 people
+                    joined our beta.
+                  </p>
+                  <p>
+                    Today I help founders decide what to build first, ship what
+                    customers pay for, and hand real ownership to their team.
+                  </p>
                 </div>
-                <figcaption className="mt-6 flex items-center justify-between text-sm">
-                  <span className="font-semibold">Edison Ade</span>
-                  <span className="text-[#44403C]">The Carry System</span>
-                </figcaption>
-              </figure>
+
+                <div className="mt-9 flex flex-wrap items-center gap-6">
+                  <Link
+                    href="/contact"
+                    className="group inline-flex min-h-[48px] items-center gap-3 bg-[#141413] px-7 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#A16207] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141413]"
+                  >
+                    Tell me what you&rsquo;re building
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                  <a
+                    href="#services"
+                    className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-[6px] transition-colors hover:text-[#A16207]"
+                  >
+                    Ways to work together
+                    <ArrowDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[#1C1917]/10 pt-5 text-[11px] text-[#78716C]">
+                <span className="uppercase tracking-[0.18em]">
+                  Founder strategist · Operator · Christian thinker
+                </span>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.16em] text-[#1C1917] transition-colors hover:text-[#A16207]"
+                >
+                  About
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
             </div>
 
-            {/* WHERE TO BEGIN */}
-            <div className="mt-20 lg:mt-28">
-              <div className="mb-6 flex items-baseline justify-between">
-                <p className={kicker}>Where to begin</p>
-                <span className="hidden text-sm text-[#44403C] sm:inline">Four starting points</span>
+            {/* Right full-bleed monochrome editorial portrait */}
+            <div className="relative z-10 min-h-[440px] overflow-hidden bg-[#141413] lg:min-h-0">
+              <Image
+                src={portraitSrc}
+                alt={portraitAlt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-[52%_20%] grayscale contrast-[1.08] brightness-[0.94]"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-transparent to-black/15"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white sm:p-8">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                    Portrait
+                  </p>
+                  <p className="mt-1 text-xs text-white/85">
+                    {seo.personName}, co-founder of Crowdpen
+                  </p>
+                </div>
+                <span
+                  aria-hidden
+                  className="hidden text-[10px] font-medium uppercase tracking-[0.24em] text-white/50 sm:block"
+                >
+                  ACCRA · GLOBAL
+                </span>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {goals.map((goal) => (
-                  <Link
-                    key={goal.title}
-                    href={goal.href}
-                    className="group flex min-h-[176px] flex-col justify-between rounded-2xl bg-white p-6 ring-1 ring-[#E7E5E4] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(28,25,23,0.45)] hover:ring-[#A16207]/50"
+            </div>
+          </div>
+
+          {/* Architectural Proof Strip */}
+          <dl className="grid grid-cols-2 gap-px border-t border-[#1C1917]/15 bg-[#1C1917]/15 sm:grid-cols-4">
+            {credentials.map((item) => (
+              <div key={item.label} className="bg-[#FAFAF9] px-6 py-7 sm:px-8">
+                <span className="text-[10px] font-semibold tabular-nums tracking-[0.22em] text-[#A8A29E]">
+                  {item.index}
+                </span>
+                <dt className="font-body mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#1C1917] sm:text-4xl">
+                  {item.value}
+                </dt>
+                <dd className="mt-1.5 text-xs text-[#57534E]">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* WAYS TO WORK TOGETHER — 3-Column Architectural Dossier */}
+        <section
+          id="services"
+          className="scroll-mt-16 bg-white px-5 py-24 sm:px-8 lg:py-32"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#1C1917]/15 pb-8">
+              <div className="max-w-2xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  Engagements · 03 Tracks
+                </p>
+                <h2 className="font-body mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                  Three ways we <span className="font-semibold">work together.</span>
+                </h2>
+              </div>
+              <Link
+                href="/services"
+                className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-[6px] transition-colors hover:text-[#A16207]"
+              >
+                Compare full scope
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+
+            <div className="mt-10 grid gap-px border border-[#1C1917]/15 bg-[#1C1917]/15 lg:grid-cols-3">
+              {offers.map((offer) => {
+                const dark = offer.featured;
+                return (
+                  <article
+                    key={offer.number}
+                    className={`flex flex-col justify-between p-8 sm:p-10 ${
+                      dark
+                        ? 'bg-[#141413] text-white'
+                        : 'bg-white text-[#1C1917]'
+                    }`}
                   >
                     <div>
-                      <span className="font-display text-2xl font-semibold text-[#A16207]">{goal.number}</span>
-                      <h2 className="mt-3 text-lg font-semibold leading-snug">{goal.title}</h2>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`text-xs font-semibold tabular-nums tracking-[0.2em] ${
+                            dark ? 'text-[#E0B04A]' : 'text-[#78716C]'
+                          }`}
+                        >
+                          {offer.number} / 03
+                        </span>
+                        <span
+                          className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${
+                            dark ? 'text-white/60' : 'text-[#78716C]'
+                          }`}
+                        >
+                          {offer.timing}
+                        </span>
+                      </div>
+
+                      <h3 className="font-body mt-7 text-3xl font-light leading-tight tracking-[-0.03em]">
+                        {offer.nameLight}{' '}
+                        <span className="font-semibold">{offer.nameBold}</span>
+                      </h3>
+
+                      <p
+                        className={`mt-5 text-sm font-medium leading-6 ${
+                          dark ? 'text-white/90' : 'text-[#1C1917]'
+                        }`}
+                      >
+                        {offer.forWhom}
+                      </p>
+
+                      <p
+                        className={`mt-4 text-sm leading-7 ${
+                          dark ? 'text-white/70' : 'text-[#57534E]'
+                        }`}
+                      >
+                        {offer.description}
+                      </p>
+
+                      <div
+                        className={`mt-7 border-t pt-5 ${
+                          dark ? 'border-white/15' : 'border-[#1C1917]/12'
+                        }`}
+                      >
+                        <p
+                          className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                            dark ? 'text-[#E0B04A]' : 'text-[#A16207]'
+                          }`}
+                        >
+                          You leave with
+                        </p>
+                        <p
+                          className={`mt-2 text-sm leading-6 ${
+                            dark ? 'text-white/85' : 'text-[#44403C]'
+                          }`}
+                        >
+                          {offer.outcome}
+                        </p>
+                      </div>
                     </div>
-                    <div className="mt-6 flex items-center justify-between gap-3 text-sm text-[#44403C]">
-                      <span>{goal.meta}</span>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F4] transition-colors duration-200 group-hover:bg-[#1C1917] group-hover:text-white">
+
+                    <Link
+                      href={offer.href}
+                      className={`group mt-9 inline-flex min-h-[48px] w-full items-center justify-between border px-5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                        dark
+                          ? 'border-white/25 bg-white text-[#141413] hover:border-[#E0B04A] hover:bg-[#E0B04A] focus-visible:outline-[#E0B04A]'
+                          : 'border-[#1C1917]/20 bg-white text-[#1C1917] hover:border-[#141413] hover:bg-[#141413] hover:text-white focus-visible:outline-[#1C1917]'
+                      }`}
+                    >
+                      {offer.cta}
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* SELECTED WORK — Sharp Editorial Grid */}
+        <section className="border-t border-[#1C1917]/10 bg-[#FAFAF9] px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#1C1917]/15 pb-8">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  Selected Work · Proof
+                </p>
+                <h2 className="font-body mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                  The work is the <span className="font-semibold">argument.</span>
+                </h2>
+              </div>
+              <Link
+                href="/portfolio"
+                className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-[6px] transition-colors hover:text-[#A16207]"
+              >
+                See all selected work
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+
+            {/* Lead case: Crowdpen */}
+            <a
+              href="https://crowdpen.co"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-10 grid border border-[#1C1917]/15 bg-[#141413] text-white lg:grid-cols-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1917]"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#1D1C19] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+                <Image
+                  src="/image/crowdpen-ui.jpg"
+                  alt="Stories and reader comments in the Crowdpen feed"
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover object-left-top grayscale-[35%] transition-all duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                />
+              </div>
+              <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-5 lg:p-12">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-white/45">
+                      01
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E0B04A]">
+                      Co-Founder · Product
+                    </span>
+                  </div>
+                  <h3 className="font-body mt-6 text-3xl font-light tracking-[-0.03em] sm:text-4xl">
+                    <span className="font-semibold">Crowdpen</span>
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-white/75">
+                    Writers needed one place to publish, build a readership, and
+                    earn directly from their work. We scoped the core loop,
+                    shipped fast, and grew to 1,500 people in our beta.
+                  </p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors group-hover:text-[#E0B04A]">
+                  Visit crowdpen.co
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
+
+            {/* Two companion builds */}
+            <div className="grid gap-px border-x border-b border-[#1C1917]/15 bg-[#1C1917]/15 lg:grid-cols-2">
+              {selectedWork.map((project) => (
+                <a
+                  key={project.title}
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col bg-white transition-colors duration-200 hover:bg-[#F7F6F3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1C1917]"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-[#1C1917]/10 bg-[#ECEAE4]">
+                    <Image
+                      src={project.src}
+                      alt={project.alt}
+                      fill
+                      sizes="(min-width: 1024px) 48vw, 100vw"
+                      className="object-cover object-top grayscale-[35%] transition-all duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-[#78716C]">
+                          {project.number}
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#78716C]">
+                          {project.tag}
+                        </span>
+                      </div>
+                      <h3 className="font-body mt-4 text-2xl font-semibold tracking-[-0.025em] text-[#1C1917]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-7 text-[#57534E]">
+                        {project.description}
+                      </p>
+                    </div>
+                    <div className="mt-7 flex items-center justify-between border-t border-[#1C1917]/10 pt-5">
+                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1C1917] transition-colors group-hover:text-[#A16207]">
+                        {project.linkLabel}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center border border-[#1C1917]/20 text-[#1C1917] transition-colors duration-200 group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 2 — THE PROBLEM */}
-        <section className="bg-[#161614] px-5 py-24 text-white sm:px-8 lg:py-32">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className={kickerDark}>When momentum becomes complicated</p>
-              <h2 className={`${h2} mt-6`}>Your business is growing. Your way of running it is not.</h2>
-              <div className="mt-8 space-y-5 text-lg leading-8 text-white/80">
-                <p>You have customers, a team and more opportunities than you can chase. You also have a queue of decisions waiting on you.</p>
-                <p>The team is busy, but progress feels uneven.</p>
-                <p className="font-display text-2xl font-semibold italic leading-snug text-[#E0B04A]">The problem is rarely effort. It is the system underneath the effort.</p>
-              </div>
-              <Link href="/founder-scorecard" className={`${btnGold} mt-10`}>
-                Find the real constraint in four minutes
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </div>
-            <BottleneckGraphic />
-          </div>
-        </section>
-
-        {/* CHAPTER 3 — WHO THIS IS FOR */}
-        <section className="px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:gap-20">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-              <p className={kicker}>Who this is for</p>
-              <h2 className={`${h2} mt-6`}>For founders who have traction, but need a better way to carry it.</h2>
-              <p className="mt-6 text-base leading-7 text-[#44403C]">
-                If you are still searching for an idea, I may not be the right partner yet. If you have momentum and the old way of operating is starting to break, we should talk.
-              </p>
-            </div>
-
-            <div className="space-y-4 lg:col-span-7">
-              {audiences.map((item) => (
-                <article key={item.title} className="flex gap-6 rounded-2xl bg-white p-7 ring-1 ring-[#E7E5E4] sm:p-9">
-                  <span className="font-display text-4xl font-semibold leading-none text-[#A16207]">{item.number}</span>
-                  <div>
-                    <h3 className="font-display text-3xl font-semibold leading-tight">{item.title}</h3>
-                    <p className="mt-2 text-base leading-7 text-[#44403C]">{item.description}</p>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CHAPTER 4 — ENGAGEMENTS */}
-        <section className="bg-[#F5F5F4] px-5 py-24 sm:px-8 lg:py-32">
+        {/* THE CARRY SYSTEM — Obsidian Band + Architectural Ledger */}
+        <section className="bg-[#141413] px-5 py-24 text-white sm:px-8 lg:py-32">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-20">
-              <div className="lg:col-span-6">
-                <p className={kicker}>Engagements</p>
-                <h2 className={`${h2} mt-6`}>Start by finding the constraint.</h2>
-              </div>
-              <div className="lg:col-span-6">
-                <p className="text-base leading-7 text-[#44403C]">
-                  Most founders begin with the Accelerator Sprint. The diagnosis determines whether the next move is a product build, an operating partnership, or execution by your own team.
-                </p>
-                <Link href="/services" className={`${textLink} mt-3`}>
-                  Compare full scope and fit
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
-              {offers.map((offer, i) => (
-                <Link
-                  key={offer.name}
-                  href={offer.href}
-                  className={`group flex flex-col rounded-3xl p-8 transition-all duration-200 hover:-translate-y-1 sm:p-10 ${
-                    i === 0
-                      ? 'bg-[#1C1917] text-white hover:shadow-[0_24px_50px_-24px_rgba(28,25,23,0.7)] lg:row-span-1'
-                      : 'bg-white ring-1 ring-[#E7E5E4] hover:shadow-[0_18px_40px_-22px_rgba(28,25,23,0.45)] hover:ring-[#A16207]/50'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <span className={`font-display text-3xl font-semibold ${i === 0 ? 'text-[#E0B04A]' : 'text-[#A16207]'}`}>{offer.number}</span>
-                    <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 ${
-                        i === 0 ? 'bg-white/10 group-hover:bg-[#CA8A04] group-hover:text-[#1C1917]' : 'bg-[#F5F5F4] group-hover:bg-[#1C1917] group-hover:text-white'
-                      }`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className={`mt-8 text-sm font-semibold ${i === 0 ? 'text-[#E0B04A]' : 'text-[#A16207]'}`}>{offer.timing}</p>
-                  <h3 className="font-display mt-2 text-4xl font-semibold leading-tight">{offer.name}</h3>
-                  <p className={`mt-5 text-base font-medium leading-7 ${i === 0 ? 'text-white' : ''}`}>{offer.forWhom}</p>
-                  <p className={`mt-3 text-base leading-7 ${i === 0 ? 'text-white/75' : 'text-[#44403C]'}`}>{offer.description}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 5 — THE CARRY SYSTEM */}
-        <section className="px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl">
-              <p className={kicker}>The method</p>
-              <h2 className={`${h2} mt-6`}>The Carry System</h2>
-              <p className="mt-6 text-lg leading-8 text-[#44403C]">
-                A company you can step away from for a week is not an accident. It is built. This is how.
-              </p>
-            </div>
-            <MethodRail steps={method.length} />
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {method.map((step) => (
-                <article key={step.title} className="rounded-2xl bg-white p-7 ring-1 ring-[#E7E5E4]">
-                  <p className="font-display text-5xl font-semibold leading-none text-[#A16207]">{step.number}</p>
-                  <h3 className="mt-6 text-lg font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-base leading-7 text-[#44403C]">{step.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 6 — THE JETHRO PRINCIPLE */}
-        <section className="bg-[#161614] px-5 py-24 text-white sm:px-8 lg:py-32">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className={kickerDark}>What I believe</p>
-              <h2 className={`${h2} mt-6`}>The founder bottleneck is 3,000 years old.</h2>
-              <div className="mt-8 space-y-5 text-lg leading-8 text-white/80">
-                <p>In Exodus 18, Moses sat from morning to evening settling every dispute himself. His father-in-law, Jethro, told him plainly: what you are doing is not good. Raise capable leaders and share the load.</p>
-                <p>I call it the Jethro Principle, and it sits under all my work. Leaders are not meant to be the answer to every question. They are meant to multiply.</p>
-              </div>
-              <blockquote className="font-display mt-10 border-l-4 border-[#CA8A04] pl-6 text-3xl font-medium italic leading-snug text-white">
-                A founder should remain important without remaining the bottleneck.
-              </blockquote>
-              <Link href="/faith#jethro-principle" className={`${btnGold} mt-10`}>
-                Read the Jethro Principle
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </div>
-            <div className="flex justify-center"><JethroTree /></div>
-          </div>
-        </section>
-
-        {/* CHAPTER 7 — SELECTED WORK */}
-        <section className="px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <p className={kicker}>Built in the real world</p>
-              <h2 className={`${h2} mt-6`}>The work is the argument.</h2>
-              <p className="mt-6 text-lg leading-8 text-[#44403C]">
-                Crowdpen is a platform where writers publish, grow a readership and take part in paid challenges. I took it from idea to a working product with real users.
-              </p>
-
-              <div className="mt-10 rounded-2xl bg-[#F5F5F4] p-7">
-                <p className="font-display text-7xl font-semibold leading-none tracking-[-0.02em] text-[#A16207]">1,500</p>
-                <p className="mt-3 text-base font-medium">Beta users from a standing start</p>
-              </div>
-
-              <Link href="/portfolio" className={`${btnPrimary} mt-10`}>
-                See selected work
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-7">
-              <Link href="/portfolio" aria-label="See the Crowdpen case study" className="group block rounded-[28px] bg-[#1C1917] p-4 sm:p-6">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white">
-                  <Image
-                    src="/image/crowdpen-ui.jpg"
-                    alt="The Crowdpen reading feed, with stories by Edison and other writers"
-                    fill
-                    sizes="(min-width: 1024px) 52vw, 100vw"
-                    className="object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-5 flex items-center justify-between px-1 pb-1 text-sm text-white/75">
-                  <span>Crowdpen — Creator publishing platform</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#E0B04A]">
-                    Case study <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 8 — START WITH SOMETHING USEFUL */}
-        <section className="bg-[#F5F5F4] px-5 py-24 sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <p className={kicker}>Start with something useful</p>
-            <h2 className={`${h2} mt-6 max-w-3xl`}>You do not need to become a client to leave with more clarity.</h2>
-
-            <div className="mt-14 grid gap-5 lg:grid-cols-2">
-              <Link
-                href="/founder-scorecard"
-                className="group flex flex-col justify-between rounded-3xl bg-[#A16207] p-9 text-white transition-all duration-200 hover:-translate-y-1 hover:bg-[#8A5306] sm:p-12"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-white/85">Free · Four minutes</p>
-                  <h3 className="font-display mt-4 text-4xl font-semibold leading-tight sm:text-5xl">Founder Bottleneck Scorecard</h3>
-                  <p className="mt-4 max-w-md text-base leading-7 text-white/90">
-                    Find the operating constraint keeping important decisions on your desk and get three moves for the next seven days.
-                  </p>
-                </div>
-                <span className="mt-10 inline-flex items-center gap-2 text-base font-semibold">
-                  Take the scorecard <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </span>
-              </Link>
-
-              <Link
-                href="/master-the-system"
-                className="group flex flex-col justify-between rounded-3xl bg-white p-9 ring-1 ring-[#E7E5E4] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(28,25,23,0.45)] sm:p-12"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-[#A16207]">Free · Every Thursday</p>
-                  <h3 className="font-display mt-4 text-4xl font-semibold leading-tight sm:text-5xl">Master the System</h3>
-                  <p className="mt-4 max-w-md text-base leading-7 text-[#44403C]">
-                    One precise idea each week for building a company that can think, sell, and move without waiting for you.
-                  </p>
-                </div>
-                <span className="mt-10 inline-flex items-center gap-2 text-base font-semibold">
-                  Read about the letter <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CHAPTER 9 — CLOSING INVITATION & NEWSLETTER */}
-        <section className="bg-[#161614] px-5 py-24 text-white sm:px-8 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-4xl">
-              <p className={kickerDark}>Next step</p>
-              <h2 className="font-display mt-6 text-[clamp(2.6rem,5.5vw,5rem)] font-semibold leading-[1] tracking-[-0.02em]">
-                Bring me the decision that keeps following you home.
-              </h2>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-white/80">
-                You don&rsquo;t need a perfect brief. Tell me what is changing and what feels stuck. You leave with the next move named.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <Link href="/contact" className={btnGold}>
-                  Start the conversation
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-                <Link href="/founder-scorecard" className={`${textLink} text-white decoration-[#E0B04A]/60 hover:decoration-[#E0B04A]`}>
-                  Or take the four-minute Scorecard first
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-20 grid gap-8 rounded-3xl bg-white p-8 text-[#1C1917] sm:p-12 lg:grid-cols-12 lg:items-center">
+            <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
               <div className="lg:col-span-5">
-                <h2 className="font-display text-4xl font-semibold">One idea every Thursday.</h2>
-                <p className="mt-3 text-base leading-7 text-[#44403C]">
-                  Master the System: one precise idea each week for building a company that can think, sell and move without waiting for you.
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                  The Carry System
+                </p>
+                <h2 className="font-body mt-4 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-white">
+                  What waits for you when you{' '}
+                  <span className="font-semibold">take a day off?</span>
+                </h2>
+                <div className="mt-6 space-y-4 text-sm leading-7 text-white/75 sm:text-base">
+                  <p>
+                    Maybe a customer is waiting for a refund, or a developer
+                    needs your approval to ship a straightforward fix.
+                  </p>
+                  <p>
+                    That&rsquo;s where I start with the Carry System. We pick
+                    one recurring decision, give someone on your team clear
+                    authority to make it, and review how it held after they try
+                    it.
+                  </p>
+                  <p className="text-white">
+                    My free four-minute scorecard shows you where to start.
+                  </p>
+                </div>
+
+                <Link
+                  href="/founder-scorecard"
+                  className="group mt-9 inline-flex min-h-[48px] items-center gap-3 border border-white/25 bg-white px-7 text-xs font-semibold uppercase tracking-[0.18em] text-[#141413] transition-colors duration-200 hover:border-[#E0B04A] hover:bg-[#E0B04A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E0B04A]"
+                >
+                  Take the founder scorecard
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7">
+                <CarryLedger />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* THE JETHRO PRINCIPLE — Archival Plate Essay */}
+        <section className="border-b border-[#1C1917]/15 bg-white px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <figure className="lg:col-span-6">
+              <div className="border border-[#1C1917]/15 bg-[#F4F2EC] p-5 sm:p-8">
+                <Image
+                  src="/image/archive/meeting-of-moses-and-jethro-plate-1.jpg"
+                  width={843}
+                  height={666}
+                  sizes="(min-width: 1160px) 540px, (min-width: 1024px) 46vw, 95vw"
+                  alt="An engraving of Moses meeting Jethro"
+                  className="h-auto w-full mix-blend-multiply"
+                />
+              </div>
+              <figcaption className="mt-4 flex items-center justify-between text-[11px] text-[#78716C]">
+                <span>
+                  <cite>Meeting of Moses and Jethro</cite>, Willem van
+                  Swanenburgh, 1606
+                </span>
+                <span className="uppercase tracking-[0.18em]">Plate 01</span>
+              </figcaption>
+            </figure>
+
+            <div className="lg:col-span-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                The Idea Underneath
+              </p>
+              <h2 className="font-body mt-4 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                The <span className="font-semibold">Jethro Principle</span>
+              </h2>
+              <div className="mt-6 space-y-4 text-sm leading-7 text-[#57534E] sm:text-base">
+                <p>
+                  There&rsquo;s a story in Exodus 18 I come back to whenever I
+                  work with founders. Moses was settling disputes from morning
+                  to evening. People had to stand in line all day just to speak
+                  to him.
+                </p>
+                <p>
+                  His father-in-law, Jethro, told him plainly: let capable
+                  leaders handle the everyday disputes, and reserve the hardest
+                  cases for yourself.
+                </p>
+              </div>
+
+              <blockquote className="mt-8 border-l-2 border-[#A16207] pl-6 font-body text-xl font-light leading-snug tracking-[-0.02em] text-[#1C1917] sm:text-2xl">
+                Who&rsquo;s standing in line at your company{' '}
+                <span className="font-semibold">right now?</span>
+              </blockquote>
+
+              <Link
+                href="/faith#jethro-principle"
+                className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-[6px] transition-colors hover:text-[#A16207]"
+              >
+                Read the full story
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* NEWSLETTER & CLOSING INVITATION */}
+        <section className="bg-white px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid gap-10 border border-[#1C1917]/15 bg-[#FAFAF9] p-8 sm:p-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  Weekly Letter · Thursdays
+                </p>
+                <h2 className="font-body mt-3 text-[clamp(1.9rem,3.2vw,2.75rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                  Master the <span className="font-semibold">System.</span>
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-[#57534E]">
+                  Every Thursday I share one practical idea for running your
+                  team in{' '}
+                  <Link
+                    href="/master-the-system"
+                    className="font-semibold text-[#1C1917] underline decoration-[#A16207] underline-offset-4 hover:text-[#A16207]"
+                  >
+                    my free newsletter
+                  </Link>
+                  .
                 </p>
               </div>
               <div className="lg:col-span-7">
-                <NewsletterInline />
-                <p className="mt-3 text-sm text-[#44403C]">Free. One email a week. Unsubscribe any time.</p>
+                <NewsletterInline source="startups" />
+                <p className="mt-3 text-xs tracking-[0.02em] text-[#78716C]">
+                  One letter every Thursday. No filler. Unsubscribe anytime.
+                </p>
               </div>
+            </div>
+
+            <div className="mt-16 flex flex-wrap items-end justify-between gap-8 border-t border-[#1C1917]/15 pt-12">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  Direct Conversation
+                </p>
+                <h2 className="font-body mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-light leading-tight tracking-[-0.03em] text-[#1C1917]">
+                  Bring me the <span className="font-semibold">messy version.</span>
+                </h2>
+                <p className="mt-2 text-sm text-[#57534E]">
+                  You don&rsquo;t need a finished brief. Tell me what
+                  you&rsquo;re building and where it feels stuck.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="group inline-flex min-h-[48px] items-center gap-3 bg-[#141413] px-7 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#A16207] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141413]"
+              >
+                Start the conversation
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
         </section>

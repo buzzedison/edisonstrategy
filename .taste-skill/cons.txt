@@ -1,0 +1,248 @@
+consistency  http://localhost:3001/
+
+1440x900  10 screens, 1 held section  0 FAIL  20 WARN
+  WARN scroll-linked   section#services > div.wrap.mo-pc__grid  "Services, from diagnosis to handover Acc"
+       held on screen for 1 screen of scroll (position: sticky), and 6 parts inside change as the page scrolls through it (colour, opacity, moves): h3, h3, figure.mo-pc__visual:nth-of-type(1), figure.mo-pc__visual:nth-of-type(2), ... (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1440-13-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#work > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-08-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN text-only       section#questions  "Questions founders ask first"
+       the section is only text: no picture, icon, mock or effect in it  [1440-10-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#services  "Services, from diagnosis to handover"
+       a section over 1.5 screens long with no link or button in it  [1440-07-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    section#letter / footer#contact
+       uneven space at the edge of a band: 180px outside its edge, 113px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1440-11-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(2) > a:nth-of-type(1)  "Founder ScorecardFour minutes, three nex"
+       "Founder ScorecardFour minutes, three nex" goes to /founder-scorecard, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(2) > a:nth-of-type(2)  "Master the SystemOne letter every Thursd"
+       "Master the SystemOne letter every Thursd" goes to /master-the-system, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(3) > a:nth-of-type(1)  "SpeakingTalks for founders and leaders"
+       "SpeakingTalks for founders and leaders" goes to /speaking, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.nav__menu > div.wrap.grid > div.menu-col.span-4:nth-of-type(3) > a:nth-of-type(2)  "Faith and leadershipThe Jethro Principle"
+       "Faith and leadershipThe Jethro Principle" goes to /faith, which does not exist here
+       fix: point every link at a real section, page or file
+  WARN links           div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link  "Insights"
+       "Insights" goes to /insights, which does not exist here  [1440-01-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN links           header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "Request a fit call"
+       "Request a fit call" goes to /contact, which does not exist here  [1440-02-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN links           div.wrap.grid > div.span-5 > p > a.link  "See the portfolio"
+       "See the portfolio" goes to /portfolio, which does not exist here  [1440-09-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN links           div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) > a  "About Edison"
+       "About Edison" goes to /about, which does not exist here  [1440-12-links.jpg]
+       fix: point every link at a real section, page or file
+  WARN photo-set       div.wrap > div.hero-text.grid > div.hero__media.span-6 > img  "hero-bookshelf.jpg"
+       4 photographs in more than one look: warm and cool photographs mixed (b* -5 to +10); the odd one out is hero-bookshelf.jpg  [1440-03-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN photo-credit    (the page text)
+       1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people
+       fix: confirm the library photograph shows the client's own product, place or people; otherwise replace it
+  WARN nav-labels      header.nav.nav--split > div.wrap.nav__bar > a.nav__logo  "E Edison Ade"
+       "E Edison Ade" opens a section headed "Strategy partner for founders with traction"  [1440-04-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-labels      div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link  "Work"
+       "Work" opens a section headed "Crowdpen, from a sketch to 1,500 beta users"  [1440-05-nav-labels.jpg]
+       fix: name each nav link after the heading of the section it opens
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-06-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "request a fit call"
+       "request a fit call" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-14-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "Accelerator Sprint, four weeks We find t"
+       3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "MVP Builder, about eight weeks W", "Strategy Partner, twelve weeks F") (it is in a scroll scene: told as a WARN) (SR-6)  [1440-rhythm-01-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+
+1024x768  10 screens, 1 held section  0 FAIL  11 WARN
+  WARN scroll-linked   section#services > div.wrap.mo-pc__grid  "Services, from diagnosis to handover Acc"
+       held on screen for 1 screen of scroll (position: sticky), and 6 parts inside change as the page scrolls through it (colour, opacity, moves): h3, h3, figure.mo-pc__visual:nth-of-type(1), figure.mo-pc__visual:nth-of-type(2), ... (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)  [1024-10-scroll-linked.jpg]
+       fix: remove the scroll-driven motion; motion lives inside a visual as a small loop
+  WARN scroll-reveal   section#work > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-07-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN text-only       section#questions  "Questions founders ask first"
+       the section is only text: no picture, icon, mock or effect in it  [1024-08-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#services  "Services, from diagnosis to handover"
+       a section over 1.5 screens long with no link or button in it  [1024-05-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       317px between these sections, +49% against the median 213px  [1024-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#services / section#work
+       291px between these sections, +37% against the median 213px  [1024-06-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#letter / footer#contact
+       uneven space at the edge of a band: 72px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [1024-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div.wrap > div.hero-text.grid > div.hero__media.span-6 > img  "hero-bookshelf.jpg"
+       3 photographs in more than one look: warm and cool photographs mixed (b* -5 to +9); the odd one out is hero-bookshelf.jpg  [1024-01-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN copy-length     h1#hero-h  "Strategy partner for founders with tract"
+       a headline of 6 words on 4 lines at 57.5px: a paragraph set in display type  [1024-02-copy-length.jpg]
+       fix: cut the heading to one short line (2 to 12 words) and move the rest into the text under it
+  WARN nav-current     header.nav.nav--split
+       the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-04-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "request a fit call"
+       "request a fit call" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-11-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  10 screens  1 FAIL  9 WARN
+  WARN scroll-reveal   section#work > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-04-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN text-only       section#questions  "Questions founders ask first"
+       the section is only text: no picture, icon, mock or effect in it  [820-06-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#services  "Services, from diagnosis to handover"
+       a section over 1.5 screens long with no link or button in it  [820-02-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       179px between these sections, -50% against the median 360px  [820-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#services / section#work
+       187px between these sections, -48% against the median 360px  [820-03-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#questions / section#letter
+       460px between these sections, +28% against the median 360px  [820-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#letter / footer#contact
+       uneven space at the edge of a band: 231px outside its edge, 115px inside it (the space on either side of a change of ground reads as one gap only when the two match)  [820-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       section#about > div.wrap.grid > figure.split-photo.span-6 > img  "jethro.jpg"
+       7 photographs in more than one look: lightness from 0.29 to 0.81; warm and cool photographs mixed (b* -6 to +11); the odd one out is jethro.jpg  [820-05-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN empty-area      footer#contact  "Bring the decision you keep putting off"
+       38% of the section is empty: 288px of empty rows between its content, 10% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL section-air     section#questions > div.wrap.grid > div.faq.span-6 > div.faq__item.faq__item--wide  "Is the Founder Scorecard free?Yes. It ta"
+       a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [820-rhythm-01-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+
+768x1024  10 screens  1 FAIL  7 WARN
+  WARN scroll-reveal   section#work > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-03-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN text-only       section#questions  "Questions founders ask first"
+       the section is only text: no picture, icon, mock or effect in it  [768-05-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#services  "Services, from diagnosis to handover"
+       a section over 1.5 screens long with no link or button in it  [768-01-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    section#about / section#questions
+       278px between these sections, +43% against the median 195px  [768-04-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#questions / section#letter
+       305px between these sections, +56% against the median 195px  [768-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN hole            section#letter  "Master the System, a strategy letter eve"
+       an empty hole 377x286px inside the section (28% of the screen's height), with content above and below it  [768-06-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  WARN photo-set       ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img  "crowdpen-feed.jpg"
+       6 photographs in more than one look: lightness from 0.28 to 0.81; warm and cool photographs mixed (b* -6 to +12); the odd one out is crowdpen-feed.jpg  [768-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  FAIL section-air     section#questions > div.wrap.grid > div.faq.span-6 > div.faq__item.faq__item--wide  "Is the Founder Scorecard free?Yes. It ta"
+       a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)  [768-rhythm-01-section-air.jpg]
+       fix: take the rule out: sections and their parts are parted by their ground and the air between them
+
+390x844  11 screens  0 FAIL  11 WARN
+  WARN scroll-reveal   section#work > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-04-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN text-only       section#questions  "Questions founders ask first"
+       the section is only text: no picture, icon, mock or effect in it  [390-07-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  WARN cta             section#services  "Services, from diagnosis to handover"
+       a section over 1.5 screens long with no link or button in it  [390-03-cta.jpg]
+       fix: add the action: a button in the hero, one on every priced item, one in the closing section
+  WARN section-gaps    main#top > section.hero.hero--split / section#services
+       116px between these sections, -27% against the median 159px  [390-01-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN section-gaps    section#questions / section#letter
+       208px between these sections, +31% against the median 159px  [390-09-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN hole            section#services  "Services, from diagnosis to handover"
+       an empty hole 232x248px inside the section (29% of the screen's height), with content above and below it  [390-02-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  WARN photo-set       section#about > div.wrap.grid > figure.split-photo.span-6 > img  "jethro.jpg"
+       7 photographs in more than one look: lightness from 0.28 to 0.86; warm and cool photographs mixed (b* -6 to +11); the odd one out is jethro.jpg  [390-05-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN photo-weight    section#about > div.wrap.grid > figure.split-photo.span-6 > img  "jethro.jpg"
+       a photograph is 3x or more wider than drawn on the phone, with no srcset: jethro.jpg is 1280px (250 KB) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then  [390-06-photo-weight.jpg]
+       fix: give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty
+  WARN empty-area      footer#contact  "Bring the decision you keep putting off"
+       38% of the section is empty: 544px of empty rows between its content, 3% beside content that covers under half the container, in its 1544px of rows (WARN over 35%, FAIL over 50%)  [390-08-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN container-edges div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1)  "Accelerator Sprint, four weeks We find t"
+       12 text blocks start on a left line at x 50, 26px from the container's left: text starts on the container's left, or on one split line (x 177, 207, 238) (also "Accelerator Sprint, four weeks", "We find the constraint holding t", "We find the constraint holding t") (it is in a scroll scene: told as a WARN) (SR-6)  [390-rhythm-01-container-edges.jpg]
+       fix: start the text on the container's left, or on the one split line every split shares
+  WARN empty-visual    img (jethro.jpg)  "jethro.jpg"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of jethro.jpg is still empty 1 s after a tap on "About" in the menu brings it on screen: the file is 250 KB, 1280px wide for a 342px frame  [390-slow-01-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  WARN empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                WARN scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              WARN text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            PASS button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  WARN cta                    PASS pricing-tiers          PASS copy-headline          
+  PASS copy-fact              PASS copy-headings          PASS copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            WARN section-gaps           PASS proximity              
+  WARN hole                   WARN links                  PASS forms                  
+  PASS photo-upscale          WARN photo-set              WARN photo-credit           
+  PASS nav-family             WARN nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  WARN photo-weight           WARN copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            PASS section-height         
+  FAIL section-air            PASS one-section            PASS one-heading            
+  WARN container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           PASS skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  2 FAIL  58 WARN  (crops and report.json in /var/folders/7r/bkdykj4512n_4bwj88k855mh0000gn/T/taste-skill-consistency/localhost-3001)

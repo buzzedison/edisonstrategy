@@ -46,33 +46,45 @@ export default function Footer() {
   if (isSpecializedPage) return null;
 
   return (
-    <footer className="border-t border-black/15 bg-[#f7f5f0] px-5 py-16 text-[#111111] sm:px-8 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <div>
-            <Link href="/" className="font-serif text-2xl tracking-[-0.02em] text-[#111111]">
+    <footer className="border-t border-[#1C1917]/15 bg-[#FAFAF9] px-5 py-16 text-[#1C1917] sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Link
+              href="/"
+              className="text-sm font-semibold uppercase tracking-[0.22em] text-[#1C1917]"
+            >
               Edison Ade
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-black/60">
-              Founder strategist, operator and Christian thinker. Helping founders build companies that can carry themselves.
+            <p className="mt-4 max-w-sm text-sm leading-7 text-[#57534E]">
+              Founder strategist, operator and Christian thinker. Helping
+              founders build companies that can carry themselves.
             </p>
             <a
               href="mailto:ask@buzzedison.com"
-              className="mt-6 inline-flex items-center gap-1.5 border-b border-black/25 pb-0.5 text-sm font-medium text-[#111111] transition-colors hover:border-[#111111]"
+              className="mt-6 inline-flex items-center gap-1.5 border-b border-[#A16207] pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#1C1917] transition-colors hover:text-[#A16207]"
             >
               ask@buzzedison.com
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          <nav
+            aria-label="Footer navigation"
+            className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:col-span-7"
+          >
             {columns.map((col) => (
               <div key={col.title}>
-                <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-black/45">{col.title}</h2>
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#78716C]">
+                  {col.title}
+                </h2>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.name}>
-                      <Link href={link.path} className="text-sm text-black/75 transition-colors hover:text-[#111111]">
+                      <Link
+                        href={link.path}
+                        className="text-sm text-[#44403C] transition-colors hover:text-[#1C1917]"
+                      >
                         {link.name}
                       </Link>
                     </li>
@@ -83,12 +95,31 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-black/10 pt-6 text-xs text-black/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-[#1C1917]/10 pt-6 text-xs text-[#78716C] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Edison Ade. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="https://linkedin.com/in/buzzedison" className="transition-colors hover:text-[#111111]">LinkedIn</a>
-            <a href="https://twitter.com/buzzedison" className="transition-colors hover:text-[#111111]">X</a>
-            <Link href="/privacy" className="transition-colors hover:text-[#111111]">Privacy</Link>
+          <div className="flex gap-6 uppercase tracking-[0.16em]">
+            <a
+              href="https://linkedin.com/in/buzzedison"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#1C1917]"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://twitter.com/buzzedison"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-[#1C1917]"
+            >
+              X
+            </a>
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-[#1C1917]"
+            >
+              Privacy
+            </Link>
           </div>
         </div>
       </div>

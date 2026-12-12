@@ -1,33 +1,46 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Reveal, StaggerGroup, StaggerItem } from '@/app/components/MotionPrimitives';
+import { display, body } from '@/app/homeTheme';
 
 const title = 'Faith & Leadership · Edison Ade';
-const description = 'Apologetics and Christian leadership: faith that thinks, leadership that multiplies.';
+const description =
+  'Apologetics and Christian leadership: faith that thinks, leadership that multiplies.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['Christian apologetics', 'Christian leadership', 'faith and work', 'Jethro Principle', 'Edison Ade'],
+  keywords: [
+    'Christian apologetics',
+    'Christian leadership',
+    'faith and work',
+    'Jethro Principle',
+    'Edison Ade',
+  ],
   alternates: { canonical: '/faith' },
   openGraph: { title, description, url: '/faith', type: 'website' },
   twitter: { card: 'summary_large_image', title, description },
 };
 
-const speakingEmail = 'mailto:ask@buzzedison.com?subject=Speaking%20invitation';
+const speakingEmail =
+  'mailto:ask@buzzedison.com?subject=Speaking%20invitation';
 
 const tracks = [
   {
+    number: '01',
     label: 'Apologetics',
-    title: 'Faith that thinks',
+    titleLight: 'Faith that',
+    titleBold: 'thinks',
     body: 'For skeptics, seekers and believers who want reasons, not slogans. Is there evidence for God? Can a scientist believe? Why does God allow suffering? Did the resurrection happen? I take the questions seriously and answer them with respect.',
     href: '/insights?tag=apologetics',
     cta: 'Read apologetics',
   },
   {
+    number: '02',
     label: 'Christian leadership',
-    title: 'Leadership that multiplies',
+    titleLight: 'Leadership that',
+    titleBold: 'multiplies',
     body: 'For pastors, founders and professionals who lead people. Stewardship, calling, delegation, integrity under pressure, and building teams that outlast you, starting with the Jethro Principle.',
     href: '#jethro-principle',
     cta: 'Start with the Jethro Principle',
@@ -54,125 +67,279 @@ const startHere = [
 
 export default function FaithPage() {
   return (
-    <div className="min-h-screen bg-[#f7f5f0] text-[#111111] selection:bg-[#111110] selection:text-[#faf9f6]">
+    <div
+      className={`${display.variable} ${body.variable} min-h-screen bg-white font-body text-[#1C1917] antialiased selection:bg-[#141413] selection:text-white`}
+    >
       <main>
-        <section className="px-5 pb-16 pt-32 sm:px-8 lg:px-12 lg:pb-24 lg:pt-40">
-          <div className="mx-auto max-w-6xl border-b border-black/15 pb-16 lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-end lg:gap-24 lg:pb-24">
-            <Reveal>
-              <p className="eyebrow text-black/50">Faith &amp; Leadership</p>
-              <h1 className="page-display mt-7 max-w-5xl">
-                Faith that thinks. Leadership that multiplies.
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1} className="mt-10 lg:mt-0">
-              <p className="max-w-lg text-lg leading-8 text-black/62">Honest answers to hard questions about God, and practical wisdom for leaders who believe their work is a calling.</p>
-              <a href={speakingEmail} className="group mt-8 inline-flex items-center gap-3 rounded-full bg-[#111111] px-7 py-4 text-sm font-semibold text-[#f4f2ec] transition-all hover:bg-[#232320] active:scale-[0.97]">
-                Invite Edison to speak <ArrowRight className="h-4 w-4 text-white transition-transform group-hover:translate-x-0.5" />
-              </a>
-            </Reveal>
+        {/* HERO — Swiss-Editorial Split */}
+        <section className="relative w-full border-b border-[#1C1917]/15 pt-14 lg:pt-16">
+          <div className="grid min-h-[580px] w-full lg:min-h-[calc(100svh-4rem)] lg:max-h-[800px] lg:grid-cols-[54%_46%]">
+            <div className="relative z-20 flex flex-col justify-between bg-white px-6 py-12 sm:px-10 lg:px-14 lg:py-14">
+              <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                  03 / Faith &amp; Leadership
+                </span>
+                <span className="hidden text-[11px] font-medium uppercase tracking-[0.2em] text-[#A16207] sm:inline">
+                  Apologetics · Calling
+                </span>
+              </div>
+
+              <div className="relative my-10 lg:my-0 lg:-mr-24 lg:bg-white lg:py-10 lg:pr-12">
+                <h1 className="font-body text-[clamp(2.7rem,5vw,4.6rem)] leading-[1.03] tracking-[-0.035em] text-[#1C1917]">
+                  <span className="block font-light">Faith that thinks.</span>
+                  <span className="block font-light">Leadership that</span>
+                  <span className="block font-semibold">multiplies.</span>
+                </h1>
+                <p className="mt-7 max-w-lg text-sm leading-7 text-[#57534E] sm:text-base">
+                  Honest answers to hard questions about God, and practical
+                  wisdom for leaders who believe their work is a calling.
+                </p>
+                <div className="mt-9 flex flex-wrap items-center gap-6">
+                  <a
+                    href={speakingEmail}
+                    className="group inline-flex min-h-[48px] items-center gap-3 bg-[#141413] px-7 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#A16207]"
+                  >
+                    Invite Edison to speak
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </a>
+                  <a
+                    href="#jethro-principle"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#1C1917] underline decoration-[#A16207] decoration-2 underline-offset-[6px] transition-colors hover:text-[#A16207]"
+                  >
+                    The Jethro Principle
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[#1C1917]/10 pt-5 text-[11px] text-[#78716C]">
+                <span className="uppercase tracking-[0.18em]">
+                  Founder strategist · Operator · Christian thinker
+                </span>
+              </div>
+            </div>
+
+            <div className="relative z-10 min-h-[420px] overflow-hidden bg-[#141413] lg:min-h-0">
+              <Image
+                src="/image/archive/jethro-advising-moses.jpg"
+                alt="Jethro advising Moses"
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-[50%_25%] grayscale contrast-[1.08] brightness-[0.88]"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#141413]/80 via-transparent to-black/15"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                  Exodus 18
+                </p>
+                <p className="mt-1 text-xs text-white/80">
+                  The founder bottleneck is 3,000 years old.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-          <Reveal className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-24">
-            <div>
-              <p className="eyebrow text-black/50">Why this is here</p>
+        {/* WHY THIS IS HERE */}
+        <section className="border-b border-[#1C1917]/15 bg-[#FAFAF9] px-5 py-20 sm:px-8 lg:py-24">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                Why This Is Here
+              </p>
             </div>
-            <div className="max-w-2xl space-y-6 text-lg leading-8 text-black/68">
-              <p>Most of my week is spent with founders, systems and strategy. But the reason I do this work is older than any business framework. I believe people are made to create, to lead and to serve, and that faith in Christ can stand up to the toughest questions a thinking person can ask.</p>
-              <p className="font-semibold text-[#111111]">This is where I write and teach about both.</p>
+            <div className="max-w-2xl space-y-5 text-base leading-8 text-[#57534E] lg:col-span-8">
+              <p>
+                Most of my week is spent with founders, systems and strategy.
+                But the reason I do this work is older than any business
+                framework. I believe people are made to create, to lead and to
+                serve, and that faith in Christ can stand up to the toughest
+                questions a thinking person can ask.
+              </p>
+              <p className="font-semibold text-[#1C1917]">
+                This is where I write and teach about both.
+              </p>
             </div>
-          </Reveal>
+          </div>
         </section>
 
-        <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="mx-auto max-w-6xl">
-            <p className="eyebrow text-black/50">Two tracks</p>
-            <StaggerGroup className="mt-8 grid gap-5 lg:grid-cols-2">
-              {tracks.map((track, index) => (
-                <StaggerItem key={track.title}>
+        {/* TWO TRACKS */}
+        <section className="bg-white px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-7xl">
+            <div className="border-b border-[#1C1917]/15 pb-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                Two Tracks · 02
+              </p>
+              <h2 className="font-body mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                What I write and <span className="font-semibold">teach.</span>
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-px border border-[#1C1917]/15 bg-[#1C1917]/15 lg:grid-cols-2">
+              {tracks.map((track, index) => {
+                const dark = index === 0;
+                return (
                   <Link
+                    key={track.label}
                     href={track.href}
-                    className={`group flex h-full min-h-[380px] flex-col justify-between rounded-[1.5rem] p-8 transition-transform duration-500 hover:-translate-y-1.5 sm:p-10 lg:rounded-[2rem] lg:p-12 ${
-                      index === 0 ? 'surface-obsidian text-white' : 'surface-card'
+                    className={`group flex min-h-[380px] flex-col justify-between p-8 transition-colors duration-200 sm:p-12 ${
+                      dark
+                        ? 'bg-[#141413] text-white hover:bg-[#1B1A18]'
+                        : 'bg-white text-[#1C1917] hover:bg-[#FAFAF9]'
                     }`}
                   >
                     <div>
-                      <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${index === 0 ? 'text-white' : 'text-black/55'}`}>{track.label}</p>
-                      <h2 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">{track.title}</h2>
-                      <p className={`mt-6 max-w-xl text-base leading-7 ${index === 0 ? 'text-white/65' : 'text-black/62'}`}>{track.body}</p>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`text-xs font-semibold tabular-nums tracking-[0.2em] ${
+                            dark ? 'text-[#E0B04A]' : 'text-[#78716C]'
+                          }`}
+                        >
+                          {track.number} / 02
+                        </span>
+                        <span
+                          className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${
+                            dark ? 'text-white/60' : 'text-[#78716C]'
+                          }`}
+                        >
+                          {track.label}
+                        </span>
+                      </div>
+                      <h3 className="font-body mt-8 text-3xl font-light tracking-[-0.03em] sm:text-4xl">
+                        {track.titleLight}{' '}
+                        <span className="font-semibold">{track.titleBold}</span>
+                      </h3>
+                      <p
+                        className={`mt-5 max-w-xl text-sm leading-7 sm:text-base ${
+                          dark ? 'text-white/70' : 'text-[#57534E]'
+                        }`}
+                      >
+                        {track.body}
+                      </p>
                     </div>
-                    <span className={`mt-10 inline-flex items-center gap-2 text-sm font-semibold ${index === 0 ? 'text-white' : 'text-[#111111]'}`}>
-                      {track.cta} <ArrowRight className={`h-4 w-4 transition-transform group-hover:translate-x-1 ${index === 1 ? 'text-black/55' : ''}`} />
+                    <span
+                      className={`mt-10 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] ${
+                        dark
+                          ? 'text-white group-hover:text-[#E0B04A]'
+                          : 'text-[#1C1917] group-hover:text-[#A16207]'
+                      }`}
+                    >
+                      {track.cta}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </Link>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        <section id="jethro-principle" className="scroll-mt-24 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
-          <Reveal>
-            <div className="surface-obsidian mx-auto grid max-w-6xl gap-12 rounded-[1.5rem] p-8 text-white sm:p-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-24 lg:rounded-[2rem] lg:p-16">
-              <div>
-                <p className="eyebrow text-white/55">The Jethro Principle</p>
-                <h2 className="section-display mt-6 max-w-2xl">
-                  The founder bottleneck is 3,000 years old.
-                </h2>
-              </div>
-              <div className="max-w-2xl space-y-6 text-lg leading-8 text-white/70">
-                <p>In Exodus 18, Moses sat from morning to evening settling every dispute himself. His father-in-law, Jethro, told him plainly: what you are doing is not good. You will wear yourself out, and the people with you. Raise capable leaders and share the load.</p>
-                <p>I call it the Jethro Principle, and it sits under all my work. Leaders are not meant to be the answer to every question. They are meant to multiply.</p>
-                <p className="font-semibold text-white">A founder should remain important without remaining the bottleneck.</p>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[.65fr_1.35fr] lg:gap-24">
-            <Reveal>
-              <p className="eyebrow text-black/50">Reading list</p>
-              <h2 className="section-display mt-5 max-w-md">
-                Start here
+        {/* THE JETHRO PRINCIPLE */}
+        <section
+          id="jethro-principle"
+          className="scroll-mt-20 bg-[#141413] px-5 py-24 text-white sm:px-8 lg:py-32"
+        >
+          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                The Jethro Principle
+              </p>
+              <h2 className="font-body mt-4 text-[clamp(2rem,3.6vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-white">
+                The founder bottleneck is{' '}
+                <span className="font-semibold">3,000 years old.</span>
               </h2>
-            </Reveal>
-            <div className="mt-12 border-t border-black/15 lg:mt-0">
+            </div>
+            <div className="space-y-6 border-t border-white/15 pt-8 text-base leading-8 text-white/75 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+              <p>
+                In Exodus 18, Moses sat from morning to evening settling every
+                dispute himself. His father-in-law, Jethro, told him plainly:
+                what you are doing is not good. You will wear yourself out, and
+                the people with you. Raise capable leaders and share the load.
+              </p>
+              <p>
+                I call it the Jethro Principle, and it sits under all my work.
+                Leaders are not meant to be the answer to every question. They
+                are meant to multiply.
+              </p>
+              <p className="border-l-2 border-[#E0B04A] pl-5 font-semibold text-white">
+                A founder should remain important without remaining the
+                bottleneck.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* READING LIST */}
+        <section className="bg-white px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78716C]">
+                Reading List
+              </p>
+              <h2 className="font-body mt-4 text-[clamp(2rem,3.4vw,2.9rem)] font-light leading-[1.06] tracking-[-0.03em] text-[#1C1917]">
+                Start <span className="font-semibold">here</span>
+              </h2>
+            </div>
+            <div className="mt-10 border-t border-[#1C1917]/15 lg:col-span-8 lg:mt-0">
               {startHere.map((item, index) => (
-                <Link key={item.title} href={item.href} className="group grid gap-3 border-b border-black/15 py-7 transition-colors hover:bg-black/[0.02] sm:grid-cols-[3rem_1fr_auto] sm:items-center sm:gap-8 sm:px-2 lg:py-9">
-                  0{index + 1}
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className="group grid gap-3 border-b border-[#1C1917]/15 py-7 transition-colors hover:bg-[#FAFAF9] sm:grid-cols-[3rem_1fr_auto] sm:items-center sm:gap-8 sm:px-3"
+                >
+                  <span className="text-[11px] font-semibold tabular-nums tracking-[0.2em] text-[#A16207]">
+                    0{index + 1}
+                  </span>
                   <div>
-                    <h3 className="text-xl font-semibold tracking-[-0.03em] text-[#111111]">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-black/58">{item.note}</p>
+                    <h3 className="font-body text-lg font-semibold tracking-[-0.02em] text-[#1C1917] transition-colors group-hover:text-[#A16207] sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#57534E]">{item.note}</p>
                   </div>
-                  <ArrowUpRight className="hidden h-5 w-5 text-black/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-black/55 sm:block" />
+                  <span className="hidden h-9 w-9 items-center justify-center border border-[#1C1917]/15 text-[#1C1917] transition-colors group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white sm:flex">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </Link>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="px-5 pb-24 sm:px-8 lg:px-12 lg:pb-36">
-          <Reveal>
-            <div className="surface-obsidian mx-auto max-w-6xl rounded-[1.5rem] p-8 text-white sm:p-12 lg:flex lg:items-end lg:justify-between lg:gap-20 lg:rounded-[2rem] lg:p-20">
-              <div>
-                <p className="eyebrow text-white/55">Speaking</p>
-                <h2 className="closing-display mt-5 max-w-4xl">
-                  Invite me
-                </h2>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">I speak to churches, campus fellowships, leadership retreats and business audiences on faith, calling and leadership.</p>
-              </div>
-              <div className="mt-10 flex shrink-0 flex-col gap-4 lg:mt-0">
-                <a href={speakingEmail} className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#f4f2ec] px-7 py-4 text-sm font-semibold text-[#111111] transition-all hover:bg-white active:scale-[0.97]">
-                  Invite Edison to speak <ArrowRight className="h-4 w-4 text-black/55 transition-transform group-hover:translate-x-0.5" />
-                </a>
-                <Link href="/speaking" className="inline-flex w-fit items-center gap-2 px-1 py-2 text-sm font-medium text-white/70 transition-colors hover:text-white">
-                  See all talks <ArrowUpRight className="h-4 w-4 text-white" />
-                </Link>
-              </div>
+        {/* SPEAKING INVITATION */}
+        <section className="bg-[#141413] px-5 py-24 text-white sm:px-8 lg:py-32">
+          <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E0B04A]">
+                Speaking
+              </p>
+              <h2 className="font-body mt-4 text-[clamp(2.25rem,4.5vw,4rem)] font-light leading-[1.04] tracking-[-0.03em]">
+                Invite <span className="font-semibold">me</span>
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/75">
+                I speak to churches, campus fellowships, leadership retreats and
+                business audiences on faith, calling and leadership.
+              </p>
             </div>
-          </Reveal>
+            <div className="flex shrink-0 flex-wrap items-center gap-6">
+              <a
+                href={speakingEmail}
+                className="group inline-flex min-h-[48px] items-center gap-3 border border-white/25 bg-white px-7 text-xs font-semibold uppercase tracking-[0.18em] text-[#141413] transition-colors duration-200 hover:border-[#E0B04A] hover:bg-[#E0B04A]"
+              >
+                Invite Edison to speak
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+              <Link
+                href="/speaking"
+                className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 underline decoration-[#E0B04A] decoration-2 underline-offset-[6px] transition-colors hover:text-white"
+              >
+                See all talks
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
     </div>

@@ -1,0 +1,2908 @@
+{
+ "url": "http://localhost:3001/",
+ "at": "2026-11-02T15:16:06.003Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    1,
+    1,
+    0.93,
+    0.83,
+    1,
+    0.91,
+    0.83,
+    0.86,
+    1
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 0,
+    "transitions": 1,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7842,
+     "screens": 8.7,
+     "words": 753,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 19,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2",
+      "image?url=%2Fimage%2Fedisonnew.png&w=640&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "chars": 37,
+     "lines": 3,
+     "size": 79.2,
+     "vw": 5.5,
+     "font": "__Plus_Jakarta_Sans_532bb9",
+     "weight": 500,
+     "tracking": -0.058,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.39,
+     "top": 284,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "lines": 3,
+     "size": 79.2,
+     "font": "__Plus_Jakarta_Sans_532bb9"
+    },
+    "headings": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "words": 5,
+      "chars": 37,
+      "lines": 3,
+      "size": 79.2,
+      "vw": 5.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 284,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.21,
+      "top": 989,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "7,400+",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 989,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 989,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "$5M+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.19,
+      "top": 989,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Your business is growing. Your way of running it is not.",
+      "words": 11,
+      "chars": 56,
+      "lines": 3,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 1310,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This is for founders who have traction—but need a better way to carry it.",
+      "words": 14,
+      "chars": 73,
+      "lines": 3,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.62,
+      "top": 1792,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start by finding the constraint.",
+      "words": 5,
+      "chars": 32,
+      "lines": 2,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 2634,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Accelerator Sprint",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.19,
+      "top": 2665,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "The Carry System",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.62,
+      "top": 3671,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The founder bottleneck is 3,000 years old.",
+      "words": 7,
+      "chars": 42,
+      "lines": 3,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 4436,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The work is the argument.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 5202,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "You do not need to become a client to leave with more clarity.",
+      "words": 13,
+      "chars": 62,
+      "lines": 3,
+      "size": 61.2,
+      "vw": 4.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 6038,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Founder Bottleneck Scorecard",
+      "words": 3,
+      "chars": 28,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 6414,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Master the System",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 6415,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Bring me the decision that keeps following you home.",
+      "words": 9,
+      "chars": 52,
+      "lines": 4,
+      "size": 75.6,
+      "vw": 5.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 7074,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 16,
+     "maxLines": 4,
+     "over2Lines": 6,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "__Plus_Jakarta_Sans_532bb9",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      36,
+      48,
+      61,
+      76,
+      79
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "size": 18,
+      "leading": 1.56,
+      "weight": 400,
+      "tracking": -0.009,
+      "contrast": 17
+     },
+     "measureChars": 75,
+     "max": {
+      "size": 79.2,
+      "vw": 5.5,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "text": "Your business has outgrown guesswork."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 9,
+     "microLabelShare": 0.051,
+     "microSamples": [
+      "Founder strategist · Operator · Christia",
+      "When momentum becomes complicated",
+      "The default starting point",
+      "What the diagnosis may lead to",
+      "The method",
+      "What I believe"
+     ],
+     "upperShare": 0.07,
+     "centerShare": 0,
+     "smallText": 19
+    },
+    "eyebrows": [
+     {
+      "text": "The default starting point",
+      "above": "Start by finding the constraint.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2594
+     },
+     {
+      "text": "Flagship · Four weeks",
+      "above": "Accelerator Sprint",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 2634
+     },
+     {
+      "text": "The method",
+      "above": "The Carry System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3631
+     },
+     {
+      "text": "Built in the real world",
+      "above": "The work is the argument.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 5158
+     },
+     {
+      "text": "Start with something useful",
+      "above": "You do not need to become a client to le",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 5998
+     },
+     {
+      "text": "Free · Four minutes",
+      "above": "Founder Bottleneck Scorecard",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6382
+     },
+     {
+      "text": "Free · Every Thursday",
+      "above": "Master the System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6383
+     },
+     {
+      "text": "The next move",
+      "above": "Bring me the decision that keeps followi",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7030
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2069
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 2069
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 2069
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 3043
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3204
+     },
+     {
+      "text": "01",
+      "size": 12,
+      "top": 3912
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 3912
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3912
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 3912
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f4f2ec",
+       "top": 0,
+       "hsl": {
+        "h": 45,
+        "s": 0.27,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#1c1c1c",
+       "top": 128,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 5078,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1c1c1c",
+       "share": 0.5
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.34
+      },
+      {
+       "color": "#000000",
+       "share": 0.16
+      }
+     ],
+     "button": {
+      "bg": "#f4f2ec",
+      "hsl": {
+       "h": 45,
+       "s": 0.27,
+       "l": 0.94
+      },
+      "fg": "#1c1c1c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Let's talk",
+      "Find your bottleneck (4 min)"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "div.mx-auto.grid 1344px",
+      "div.mx-auto.max-w-[92rem] 1344px",
+      "div.mt-14.grid 1344px",
+      "article.min-h-[240px].border-b 448px",
+      "article.min-h-[240px].border-b 448px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 6,
+     "boxRadius": 32,
+     "squareMedia": 0,
+     "roundedMedia": 2,
+     "mediaRadius": 32,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.34
+     }
+    ],
+    "nav": {
+     "links": 8,
+     "fixed": true,
+     "height": 81,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "__plus_jakarta_sans_532bb9"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 7842,
+    "margins": {
+     "left": 48,
+     "right": 75
+    },
+    "sections": [
+     {
+      "sel": "div.min-h-screen.bg-[#f4f2ec]",
+      "tag": "div",
+      "top": 0,
+      "height": 7585,
+      "words": 719,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Your business has outgrown guesswork.",
+       "size": 79,
+       "tag": "h1"
+      },
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 75,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.bg-[#171714].px-5",
+      "tag": "footer",
+      "top": 7585,
+      "height": 257,
+      "words": 29,
+      "media": 0,
+      "middle": 61,
+      "heading": null,
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 1500,
+      "height": 280
+     },
+     {
+      "top": 4076,
+      "height": 316
+     },
+     {
+      "top": 4720,
+      "height": 356
+     },
+     {
+      "top": 6648,
+      "height": 380
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "size": 79,
+      "top": 284,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 48,
+      "n": 9
+     },
+     {
+      "x": 621,
+      "n": 5
+     },
+     {
+      "x": 948,
+      "n": 4
+     },
+     {
+      "x": 128,
+      "n": 3
+     },
+     {
+      "x": 706,
+      "n": 3
+     },
+     {
+      "x": 734,
+      "n": 3
+     },
+     {
+      "x": 85,
+      "n": 2
+     },
+     {
+      "x": 96,
+      "n": 2
+     },
+     {
+      "x": 537,
+      "n": 2
+     },
+     {
+      "x": 657,
+      "n": 2
+     },
+     {
+      "x": 779,
+      "n": 2
+     },
+     {
+      "x": 984,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 43,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.07,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 120,
+     "h": 780
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    1,
+    1,
+    0.95,
+    0.78,
+    1,
+    1,
+    0.85,
+    0.72,
+    1
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 0,
+    "transitions": 1,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 8660,
+     "screens": 8.5,
+     "words": 743,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 19,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2",
+      "image?url=%2Fimage%2Fedisonnew.png&w=828&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "chars": 37,
+     "lines": 2,
+     "size": 48,
+     "vw": 6.3,
+     "font": "__Plus_Jakarta_Sans_532bb9",
+     "weight": 500,
+     "tracking": -0.058,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.79,
+     "top": 221,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "lines": 2,
+     "size": 48,
+     "font": "__Plus_Jakarta_Sans_532bb9"
+    },
+    "headings": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "words": 5,
+      "chars": 37,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 221,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1162,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "7,400+",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.43,
+      "top": 1162,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1279,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "$5M+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.43,
+      "top": 1279,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Your business is growing. Your way of running it is not.",
+      "words": 11,
+      "chars": 56,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.75,
+      "top": 1536,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This is for founders who have traction—but need a better way to carry it.",
+      "words": 14,
+      "chars": 73,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2102,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start by finding the constraint.",
+      "words": 5,
+      "chars": 32,
+      "lines": 1,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.75,
+      "top": 2841,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Accelerator Sprint",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 3091,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "The Carry System",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4017,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The founder bottleneck is 3,000 years old.",
+      "words": 7,
+      "chars": 42,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 4960,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The work is the argument.",
+      "words": 5,
+      "chars": 25,
+      "lines": 1,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 6212,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "You do not need to become a client to leave with more clarity.",
+      "words": 13,
+      "chars": 62,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 5.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6778,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Founder Bottleneck Scorecard",
+      "words": 3,
+      "chars": 28,
+      "lines": 2,
+      "size": 48,
+      "vw": 6.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.81,
+      "top": 7043,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Master the System",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 48,
+      "vw": 6.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.81,
+      "top": 7476,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Bring me the decision that keeps following you home.",
+      "words": 9,
+      "chars": 52,
+      "lines": 2,
+      "size": 43.2,
+      "vw": 5.6,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 7969,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 16,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "__Plus_Jakarta_Sans_532bb9",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      36,
+      39,
+      43,
+      48
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "size": 18,
+      "leading": 1.56,
+      "weight": 400,
+      "tracking": -0.009,
+      "contrast": 17
+     },
+     "measureChars": 75,
+     "max": {
+      "size": 48,
+      "vw": 6.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "text": "Your business has outgrown guesswork."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 9,
+     "microLabelShare": 0.052,
+     "microSamples": [
+      "Founder strategist · Operator · Christia",
+      "When momentum becomes complicated",
+      "The default starting point",
+      "What the diagnosis may lead to",
+      "The method",
+      "What I believe"
+     ],
+     "upperShare": 0.08,
+     "centerShare": 0,
+     "smallText": 19
+    },
+    "eyebrows": [
+     {
+      "text": "When momentum becomes complicated",
+      "above": "Your business is growing. Your way of ru",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1496
+     },
+     {
+      "text": "The default starting point",
+      "above": "Start by finding the constraint.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2801
+     },
+     {
+      "text": "Flagship · Four weeks",
+      "above": "Accelerator Sprint",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 3060
+     },
+     {
+      "text": "The method",
+      "above": "The Carry System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3977
+     },
+     {
+      "text": "What I believe",
+      "above": "The founder bottleneck is 3,000 years ol",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4920
+     },
+     {
+      "text": "Built in the real world",
+      "above": "The work is the argument.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6168
+     },
+     {
+      "text": "Start with something useful",
+      "above": "You do not need to become a client to le",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6738
+     },
+     {
+      "text": "Free · Four minutes",
+      "above": "Founder Bottleneck Scorecard",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7011
+     },
+     {
+      "text": "Free · Every Thursday",
+      "above": "Master the System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7444
+     },
+     {
+      "text": "The next move",
+      "above": "Bring me the decision that keeps followi",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7925
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2272
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 2272
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 2272
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 3469
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3630
+     },
+     {
+      "text": "01",
+      "size": 12,
+      "top": 4236
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 4236
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 4516
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 4516
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f4f2ec",
+       "top": 0,
+       "hsl": {
+        "h": 45,
+        "s": 0.27,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#1c1c1c",
+       "top": 112,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 5639,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1c1c1c",
+       "share": 0.5
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.35
+      },
+      {
+       "color": "#000000",
+       "share": 0.15
+      }
+     ],
+     "button": {
+      "bg": "#f4f2ec",
+      "hsl": {
+       "h": 45,
+       "s": 0.27,
+       "l": 0.94
+      },
+      "fg": "#1c1c1c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Find your bottleneck (4 min)"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 19,
+     "hairlineSamples": [
+      "div.mx-auto.grid 704px",
+      "div.py-7.pr-5 352px",
+      "div.py-7.border-l 352px",
+      "div.mx-auto.max-w-[92rem] 704px",
+      "div.mt-14.grid 704px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 6,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 2,
+     "mediaRadius": 24,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.39
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 81,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "__plus_jakarta_sans_532bb9"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 8660,
+    "margins": {
+     "left": 32,
+     "right": 32
+    },
+    "sections": [
+     {
+      "sel": "div.min-h-screen.bg-[#f4f2ec]",
+      "tag": "div",
+      "top": 0,
+      "height": 8379,
+      "words": 719,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Your business has outgrown guesswork.",
+       "size": 48,
+       "tag": "h1"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.bg-[#171714].px-5",
+      "tag": "footer",
+      "top": 8379,
+      "height": 281,
+      "words": 29,
+      "media": 0,
+      "middle": 63,
+      "heading": null,
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "size": 48,
+      "top": 221,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 14
+     },
+     {
+      "x": 69,
+      "n": 10
+     },
+     {
+      "x": 80,
+      "n": 7
+     },
+     {
+      "x": 357,
+      "n": 4
+     },
+     {
+      "x": 108,
+      "n": 2
+     },
+     {
+      "x": 303,
+      "n": 2
+     },
+     {
+      "x": 421,
+      "n": 2
+     },
+     {
+      "x": 538,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 43,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    1,
+    1,
+    1,
+    0.89,
+    0.97,
+    0.56,
+    1,
+    1,
+    1,
+    0.9,
+    0.88,
+    0.74
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 0,
+    "transitions": 1,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 11250,
+     "screens": 13.3,
+     "words": 743,
+     "img": 2,
+     "video": 0,
+     "canvas": 0,
+     "svg": 19,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2",
+      "image?url=%2Fimage%2Fedisonnew.png&w=640&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "chars": 37,
+     "lines": 3,
+     "size": 48,
+     "vw": 12.3,
+     "font": "__Plus_Jakarta_Sans_532bb9",
+     "weight": 500,
+     "tracking": -0.058,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.75,
+     "top": 221,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your business has outgrown guesswork.",
+     "words": 5,
+     "lines": 3,
+     "size": 48,
+     "font": "__Plus_Jakarta_Sans_532bb9"
+    },
+    "headings": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "words": 5,
+      "chars": 37,
+      "lines": 3,
+      "size": 48,
+      "vw": 12.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 221,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "7",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1308,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "7,400+",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 1308,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "15",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1421,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "$5M+",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 1421,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Your business is growing. Your way of running it is not.",
+      "words": 11,
+      "chars": 56,
+      "lines": 3,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1674,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "This is for founders who have traction—but need a better way to carry it.",
+      "words": 14,
+      "chars": 73,
+      "lines": 4,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2407,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The founder bottleneck",
+      "words": 3,
+      "chars": 22,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2710,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "The growth question",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 2950,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "The product decision",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 3190,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Start by finding the constraint.",
+      "words": 5,
+      "chars": 32,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3642,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Accelerator Sprint",
+      "words": 2,
+      "chars": 18,
+      "lines": 2,
+      "size": 36,
+      "vw": 9.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.63,
+      "top": 3950,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "The Carry System",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5258,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The founder bottleneck is 3,000 years old.",
+      "words": 7,
+      "chars": 42,
+      "lines": 3,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6793,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The work is the argument.",
+      "words": 5,
+      "chars": 25,
+      "lines": 2,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 8228,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "You do not need to become a client to leave with more clarity.",
+      "words": 13,
+      "chars": 62,
+      "lines": 4,
+      "size": 39.2,
+      "vw": 10.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.052,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 8880,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Founder Bottleneck Scorecard",
+      "words": 3,
+      "chars": 28,
+      "lines": 3,
+      "size": 36,
+      "vw": 9.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 9214,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Master the System",
+      "words": 3,
+      "chars": 17,
+      "lines": 2,
+      "size": 36,
+      "vw": 9.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.05,
+      "leading": 1.11,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 9711,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Bring me the decision that keeps following you home.",
+      "words": 9,
+      "chars": 52,
+      "lines": 5,
+      "size": 43.2,
+      "vw": 11.1,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 500,
+      "tracking": -0.058,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 10240,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "BuzzEdison",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1.33,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.31,
+      "top": 10878,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 20,
+     "maxLines": 5,
+     "over2Lines": 7,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "__Plus_Jakarta_Sans_532bb9",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      10,
+      11,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      30,
+      36,
+      39,
+      43,
+      48
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "size": 16,
+      "leading": 1.75,
+      "weight": 400,
+      "tracking": -0.01,
+      "contrast": 17
+     },
+     "measureChars": 39,
+     "max": {
+      "size": 48,
+      "vw": 12.3,
+      "font": "__Plus_Jakarta_Sans_532bb9",
+      "text": "Your business has outgrown guesswork."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 9,
+     "microLabelShare": 0.052,
+     "microSamples": [
+      "Founder strategist · Operator · Christia",
+      "When momentum becomes complicated",
+      "The default starting point",
+      "What the diagnosis may lead to",
+      "The method",
+      "What I believe"
+     ],
+     "upperShare": 0.08,
+     "centerShare": 0,
+     "smallText": 19
+    },
+    "eyebrows": [
+     {
+      "text": "When momentum becomes complicated",
+      "above": "Your business is growing. Your way of ru",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1634
+     },
+     {
+      "text": "01",
+      "above": "The founder bottleneck",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2646
+     },
+     {
+      "text": "02",
+      "above": "The growth question",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2886
+     },
+     {
+      "text": "03",
+      "above": "The product decision",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3126
+     },
+     {
+      "text": "The default starting point",
+      "above": "Start by finding the constraint.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3602
+     },
+     {
+      "text": "Flagship · Four weeks",
+      "above": "Accelerator Sprint",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 3919
+     },
+     {
+      "text": "The method",
+      "above": "The Carry System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 5218
+     },
+     {
+      "text": "What I believe",
+      "above": "The founder bottleneck is 3,000 years ol",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 6753
+     },
+     {
+      "text": "Built in the real world",
+      "above": "The work is the argument.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8184
+     },
+     {
+      "text": "Start with something useful",
+      "above": "You do not need to become a client to le",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 8840
+     },
+     {
+      "text": "Free · Four minutes",
+      "above": "Founder Bottleneck Scorecard",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 9182
+     },
+     {
+      "text": "Free · Every Thursday",
+      "above": "Master the System",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 9679
+     },
+     {
+      "text": "The next move",
+      "above": "Bring me the decision that keeps followi",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 10196
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2646
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 2886
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 3126
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 4416
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 4724
+     },
+     {
+      "text": "01",
+      "size": 12,
+      "top": 5501
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 5781
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 6061
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 6341
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f4f2ec",
+       "top": 0,
+       "hsl": {
+        "h": 45,
+        "s": 0.27,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#1c1c1c",
+       "top": 112,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 7671,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#171714",
+       "top": 10837,
+       "hsl": {
+        "h": 60,
+        "s": 0.07,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1c1c1c",
+       "share": 0.5
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.35
+      },
+      {
+       "color": "#000000",
+       "share": 0.15
+      }
+     ],
+     "button": {
+      "bg": "#f4f2ec",
+      "hsl": {
+       "h": 45,
+       "s": 0.27,
+       "l": 0.94
+      },
+      "fg": "#1c1c1c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Find your bottleneck (4 min)"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "div.mx-auto.grid 350px",
+      "div.mx-auto.max-w-[92rem] 350px",
+      "div.mt-14.grid 350px",
+      "article.min-h-[240px].border-b 349px",
+      "article.min-h-[240px].border-b 349px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 6,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 2,
+     "mediaRadius": 24,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.11
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 81,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "__plus_jakarta_sans_532bb9"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 11250,
+    "margins": {
+     "left": 20,
+     "right": 21
+    },
+    "sections": [
+     {
+      "sel": "div.min-h-screen.bg-[#f4f2ec]",
+      "tag": "div",
+      "top": 0,
+      "height": 10837,
+      "words": 719,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Your business has outgrown guesswork.",
+       "size": 48,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.bg-[#171714].px-5",
+      "tag": "footer",
+      "top": 10837,
+      "height": 413,
+      "words": 29,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "BuzzEdison",
+       "size": 24,
+       "tag": "a"
+      },
+      "left": 20,
+      "right": 49,
+      "textLeft": 20,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your business has outgrown guesswork.",
+      "size": 48,
+      "top": 221,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 48,
+      "n": 23
+     },
+     {
+      "x": 20,
+      "n": 20
+     }
+    ],
+    "leftBlocks": 43,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "6 headline(s) wrap past two lines at 1440px: \"Your business has outgrown guesswork.\" → 3 lines (5 words, 79.2px); \"Your business is growing. Your way of running it\" → 3 lines (11 words, 61.2px); \"This is for founders who have traction—but need \" → 3 lines (14 words, 61.2px); \"The founder bottleneck is 3,000 years old.\" → 3 lines (7 words, 61.2px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "8 eyebrow/kicker label(s) above headings: \"The default starting point\" above \"Start by finding the constraint.\"; \"Flagship · Four weeks\" above \"Accelerator Sprint\"; \"The method\" above \"The Carry System\"; \"Built in the real world\" above \"The work is the argument.\"; \"Start with something useful\" above \"You do not need to become a client to le\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"02\", \"03\", \"01\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "9 tiny uppercase letter-spaced labels (e.g. \"Founder strategist · Operator · Christia\", \"When momentum becomes complicated\", \"The default starting point\", \"What the diagnosis may lead to\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "17 thin rule(s)/divider line(s): div.mx-auto.grid 1344px | div.mx-auto.max-w-[92rem] 1344px | div.mt-14.grid 1344px | article.min-h-[240px].border-b 448px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "1 box(es) drawn with a 1px outline.",
+   "fix": "Prefer a filled surface or no box.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f4f2ec, button #f4f2ec).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "13 different font sizes (10, 11, 12, 14, 16, 18, 20, 24, 36, 48, 61, 76, 79).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 2 picture(s) on the page (2 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "19 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 48px on the left, 75px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "blank-gap",
+   "width": 1440,
+   "message": "A 380px stretch at 6648px holds nothing.",
+   "fix": "Check that it is a deliberate rest (once per page at most); otherwise close it to the normal section gap."
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 12 different lines (48px, 621px, 948px, 128px, 706px, 734px, 85px); the three most used hold only 42% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 1 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "7 headline(s) wrap past two lines at 390px: \"Your business has outgrown guesswork.\" → 3 lines (5 words, 48px); \"Your business is growing. Your way of running it\" → 3 lines (11 words, 39.2px); \"This is for founders who have traction—but need \" → 4 lines (14 words, 39.2px); \"The founder bottleneck is 3,000 years old.\" → 3 lines (7 words, 39.2px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/apple/Documents/web/buzzedison/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/desktop-page-01.jpg",
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/desktop-page-02.jpg",
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/apple/Documents/web/buzzedison/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/tablet-page-01.jpg",
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/apple/Documents/web/buzzedison/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/mobile-page-01.jpg",
+    "/Users/apple/Documents/web/buzzedison/.taste-skill/before/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

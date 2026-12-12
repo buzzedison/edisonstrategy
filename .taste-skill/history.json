@@ -1,0 +1,25 @@
+{
+ "palettes": [
+  "paper-grey-brass"
+ ],
+ "types": [
+  "manrope"
+ ],
+ "dealt": [
+  "manrope",
+  "source-serif",
+  "schibsted"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-11T21:32:01.872Z",
+   "seed": "ea6ee070"
+  },
+  {
+   "id": "picture-develops",
+   "at": "2026-12-11T21:32:01.872Z",
+   "seed": "ea6ee070"
+  }
+ ]
+}

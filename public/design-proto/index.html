@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edison Ade · Founder strategist</title>
+<meta name="description" content="Edison Ade helps founders build companies that can think, sell and move without waiting on them.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1c1c1c;
+  --surface: #262626;
+  --ink: #f1f1ef;
+  --muted: #b3b4ae;
+  --accent: #8fa68e;
+  --accent-strong: #a6bba5;
+  --accent-ink: #1c1c1c;
+  --field-1: #c8c5ba; --field-1-ink: #1c1c1c;
+
+  --step-small: 15px;
+  --step-body: clamp(1.125rem, 1.05rem + 0.15vw, 1.1875rem);
+  --step-lead: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+
+  --m: clamp(20px, 3.4vw, 48px);
+  --gap: clamp(16px, 2vw, 28px);
+  --section: clamp(120px, 14vw, 220px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --t-press: 140ms; --t-hover: 180ms; --t-ui: 300ms; --t-reveal: 800ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Clash Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 400; font-size: var(--step-body); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { padding-inline: var(--m); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.head { font-size: var(--step-head); line-height: 1; letter-spacing: -0.03em; font-weight: 400; }
+.lead { font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.01em; }
+.small { font-size: var(--step-small); line-height: 1.45; }
+.muted { color: var(--muted); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 52px; padding: 0 24px; background: var(--accent); color: var(--accent-ink); font-weight: 500; font-size: var(--step-body); text-decoration: none; white-space: nowrap; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
+.button--light { background: var(--ink); }
+.button:active { transform: scale(0.97); }
+.button .arrow { transition: transform var(--t-ui) var(--ease-out); }
+.link { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--accent-strong); }
+  .button--light:hover { background: #ffffff; }
+  .button:hover .arrow { transform: translateX(4px); }
+  .link:hover { text-decoration-color: currentColor; }
+}
+
+/* ---------- hero: name under a photograph ---------- */
+.hero { position: relative; height: 100svh; min-height: 640px; display: grid; grid-template-rows: 58% 42%; }
+.hero__picture { position: relative; overflow: hidden; background: var(--bg); }
+.hero__picture img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 18%; }
+.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 2.2vw, 32px); padding: 24px var(--m); font-size: var(--step-small); }
+.nav a { text-decoration: none; color: var(--ink); transition: color var(--t-hover) ease; }
+.nav a:hover { color: var(--accent-strong); }
+.nav__menu { display: none; }
+.hero__band { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 24px var(--m) 0; }
+.hero__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.hero__row p { max-width: 36rem; font-size: var(--step-body); line-height: 1.45; }
+.hero__name { font-weight: 400; line-height: 0.8; letter-spacing: -0.05em; white-space: nowrap; font-size: 18.4vw; margin-bottom: -0.035em; transform-origin: 0 100%; }
+.hero__name .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.hero__name [data-line] { display: inline-block; }
+
+/* ---------- intro: right-half paragraph, lone photo ---------- */
+.intro { padding-block: var(--section); }
+.intro__text { grid-column: 7 / 13; }
+.intro__text h2 { margin-bottom: 40px; }
+.intro__text p.lead { text-indent: 3em; }
+.intro__side { grid-column: 1 / 7; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); align-content: start; margin-top: clamp(120px, 18vw, 300px); }
+.intro__photo { grid-column: 1 / 4; aspect-ratio: 1; overflow: hidden; }
+.intro__photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.86) contrast(1.05); }
+.intro__note { grid-column: 1 / 4; margin-top: 56px; max-width: 18rem; }
+
+/* ---------- the live thing: what still waits on you ---------- */
+.desk { padding-bottom: var(--section); }
+.desk__readout { grid-column: 1 / 6; align-self: start; position: sticky; top: 15vh; }
+.desk__figure { font-size: clamp(7rem, 15vw, 15rem); line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 0.08em; }
+.desk__figure small { font-size: 0.32em; letter-spacing: -0.03em; color: var(--muted); }
+.desk__verdict { margin-top: 32px; max-width: 26rem; min-height: 4.5em; }
+.desk__cta { margin-top: 28px; }
+.desk__list { grid-column: 7 / 13; }
+.desk__list h2 { margin-bottom: 20px; }
+.desk__list > p { margin-bottom: 36px; max-width: 32rem; }
+.decision { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; padding: 12px 0; width: 100%; text-align: left; font-size: var(--step-body); color: var(--muted); transition: color var(--t-hover) ease, background-color var(--t-hover) ease; }
+.decision__mark { flex: none; width: 22px; height: 22px; background: var(--surface); transition: background-color var(--t-ui) var(--ease-out), transform var(--t-ui) var(--ease-out); }
+.decision[aria-pressed="true"] { color: var(--ink); }
+.decision[aria-pressed="true"] .decision__mark { background: var(--accent); transform: scale(1.1); }
+.decision:active .decision__mark { transform: scale(0.85); }
+@media (hover: hover) and (pointer: fine) { .decision:hover { color: var(--ink); } .decision:hover .decision__mark { background: #3a3a3a; } }
+
+/* ---------- stats: quiet figure lines ---------- */
+.stats { padding-bottom: var(--section); }
+.stats__block { grid-column: 2 / 8; }
+.stats__block h2 { margin-left: calc(132px + 24px); margin-bottom: 56px; font-weight: 400; }
+.stats dl { display: grid; row-gap: 28px; }
+.stats dl > div { display: grid; grid-template-columns: 132px 1fr; column-gap: 24px; align-items: baseline; }
+.stats dt { text-align: right; font-size: var(--step-lead); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.stats dd { max-width: 40ch; color: var(--muted); }
+.stats__photo { grid-column: 9 / 12; margin-top: 80px; aspect-ratio: 4 / 5; overflow: hidden; }
+.stats__photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.86) contrast(1.05); }
+
+/* ---------- services: sticky photograph, active list ---------- */
+.offers { padding-bottom: var(--section); }
+.offers__picture { grid-column: 1 / 6; position: sticky; top: 12vh; align-self: start; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.offers__picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 400ms ease, transform 1200ms var(--ease-soft); }
+.offers__picture img.is-on { opacity: 1; transform: none; }
+.offers__list { grid-column: 7 / 12; padding-top: 4vh; padding-bottom: 6vh; }
+.offers__list h2 { margin-bottom: 48px; }
+.offer { display: block; padding: 14px 0; text-decoration: none; }
+.offer__row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.offer__name { font-size: var(--step-lead); color: var(--muted); transition: color var(--t-ui) ease; }
+.offer__time { font-size: var(--step-small); color: var(--muted); white-space: nowrap; }
+.offer__desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 400ms var(--ease-out); }
+.offer__desc > span { overflow: hidden; max-width: 34ch; font-size: var(--step-body); }
+.offer__desc > span > span { display: block; padding-top: 10px; padding-bottom: 6px; }
+.offer.is-active .offer__name { color: var(--ink); }
+.offer.is-active .offer__desc { grid-template-rows: 1fr; }
+.offer .arrow { display: inline-block; transition: transform var(--t-ui) var(--ease-out); }
+.offer.is-active .arrow { transform: translateX(4px); }
+
+/* ---------- carry system: drag row of moments ---------- */
+.carry { padding-bottom: var(--section); }
+.carry__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.carry__top p { max-width: 36rem; margin-top: 20px; }
+.carry__buttons { display: flex; gap: 8px; flex: none; }
+.carry__buttons button { width: 52px; height: 52px; display: grid; place-items: center; background: var(--surface); transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out); }
+.carry__buttons button:hover { background: #333; }
+.carry__buttons button:active { transform: scale(0.94); }
+.carry__buttons button:disabled { opacity: 0.4; cursor: default; }
+.carry__bar { margin-top: 32px; height: 6px; background: var(--surface); }
+.carry__bar span { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0.2); transition: transform 200ms linear; }
+.carry__row { margin: 48px var(--m) 0; padding: 0; display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.carry.fits .carry__buttons, .carry.fits .carry__bar { visibility: hidden; }
+.carry.fits .carry__row { cursor: auto; }
+.carry__row::-webkit-scrollbar { display: none; }
+.carry__row.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.moment { flex: 0 0 calc((100% - 4 * 32px) / 5); min-width: 220px; scroll-snap-align: start; display: flex; flex-direction: column; }
+.moment h3 { font-size: var(--step-body); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.moment p { margin-top: 8px; color: var(--muted); font-size: var(--step-body); min-height: 4.5em; }
+.moment figure { margin-top: var(--drop, 96px); aspect-ratio: 4 / 5; overflow: hidden; }
+.moment img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 1200ms var(--ease-soft); }
+.moment figcaption { margin-top: 10px; }
+@media (hover: hover) and (pointer: fine) { .moment:hover img { transform: scale(1.04); } }
+
+/* ---------- work: oversized visual, small cluster ---------- */
+.work { padding-bottom: var(--section); overflow: hidden; }
+.work__visual { grid-column: 1 / 8; margin-left: calc(var(--m) * -1); height: 80svh; min-height: 520px; overflow: hidden; }
+.work__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.work__cluster { grid-column: 9 / 13; align-self: end; }
+.work__cluster figure { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; }
+.work__cluster figure img { width: 100%; height: 100%; object-fit: cover; }
+.work__cluster h2 { margin-top: 28px; }
+.work__cluster p { margin-top: 16px; }
+.work__cluster .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+
+/* ---------- about: portrait as drop cap ---------- */
+.about { padding-bottom: var(--section); }
+.about__facts { grid-column: 1 / 3; display: grid; gap: 20px; align-content: start; padding-top: 0.4em; }
+.about__facts a { text-decoration: none; }
+.about__text { grid-column: 3 / 13; }
+.about__text h2 { margin-bottom: 40px; }
+.about__text p { font-size: var(--step-lead); line-height: 1.25; letter-spacing: -0.015em; color: var(--muted); max-width: 30em; }
+.about__text p + p { margin-top: 1.4em; }
+.about__text p.about__body { font-size: var(--step-body); line-height: 1.55; color: var(--ink); max-width: 38rem; }
+.about__text strong { color: var(--ink); font-weight: 400; }
+.about__portrait { float: left; width: 3.6em; height: 3.6em; margin: 0.12em 0.5em 0 0; overflow: hidden; }
+.about__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.about__text a { color: var(--ink); }
+
+/* ---------- cta: question at both edges ---------- */
+.cta { height: 100svh; min-height: 680px; background: #151515; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; text-align: center; padding: 32px var(--m) 24px; }
+.cta h2 { display: contents; }
+.cta__q1, .cta__q2 { display: block; font-size: clamp(4rem, 11vw, 10.5rem); line-height: 1; letter-spacing: -0.045em; font-weight: 400; }
+.cta__q1 { grid-row: 1; }
+.cta__q2 { grid-row: 3; }
+.cta__choice { grid-row: 2; }
+.cta__choice { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 48px; }
+.cta__choice .button { min-width: 240px; min-height: 60px; }
+.cta__choice .button:first-child { justify-self: end; }
+.cta__choice .button:last-of-type { justify-self: start; }
+.cta__or { color: var(--muted); }
+.cta__after { grid-column: 1 / -1; margin-top: 20px; color: var(--muted); }
+
+/* ---------- footer: name across the last photograph ---------- */
+.footer { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: var(--ink); }
+.footer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: brightness(0.5) contrast(1.05); }
+.footer__top { position: relative; display: flex; justify-content: space-between; gap: 32px; padding: 32px var(--m) 0; }
+.footer__top h2 { font-size: var(--step-body); font-weight: 500; margin-bottom: 12px; }
+.footer__top ul { display: grid; gap: 6px; }
+.footer__top a { text-decoration: none; }
+.footer__top a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.footer__contact { text-align: right; }
+.footer__bottom { position: absolute; left: var(--m); right: var(--m); bottom: 20px; }
+.footer__mark { font-size: 15.6vw; line-height: 0.8; letter-spacing: -0.05em; white-space: nowrap; font-weight: 400; margin-left: -0.05em; transform-origin: 50% 100%; }
+.footer__legal { margin-top: 18px; display: flex; justify-content: space-between; gap: 24px; font-size: var(--step-small); color: #d6d6d2; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero [data-line] { transform: translateY(105%); animation: rise-line 1000ms var(--ease-expo) 150ms forwards; }
+  .js .hero [data-load] { opacity: 0; transform: translateY(14px); animation: rise 600ms var(--ease-out) forwards; animation-delay: var(--d, 450ms); }
+  .js .hero__picture img { transform: scale(1.08); animation: settle 1600ms var(--ease-expo) 50ms forwards; }
+  .js .hero__picture { clip-path: inset(0 0 100% 0); animation: open 1100ms var(--ease-in-out) 0ms forwards; }
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-expo); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js .shutter { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--ease-in-out); transition-delay: var(--d, 0ms); }
+  .js .shutter img { transform: scale(1.12); transition: transform 1500ms var(--ease-soft); }
+  .js .shutter.is-in { clip-path: inset(0); }
+  .js .shutter.is-in img { transform: none; }
+  @supports (animation-timeline: scroll()) {
+    .hero__name-wrap { animation: name-shrink linear both; animation-timeline: scroll(root); animation-range: 0 100svh; transform-origin: 0 100%; }
+    .hero__picture-drift { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    .footer__mark-wrap { animation: name-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; transform-origin: 50% 100%; }
+  }
+}
+@keyframes rise-line { to { transform: none; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes settle { to { transform: none; } }
+@keyframes open { to { clip-path: inset(0); } }
+@keyframes name-shrink { to { transform: scale(0.93); opacity: 0.6; } }
+@keyframes drift { to { transform: translateY(8%); } }
+@keyframes name-grow { from { transform: scale(0.94); } to { transform: none; } }
+.hero__picture-drift { position: absolute; inset: 0; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .intro__text { grid-column: 4 / 13; }
+  .intro__side { grid-column: 1 / 4; grid-template-columns: 1fr; margin-top: 160px; }
+  .intro__photo, .intro__note { grid-column: 1 / -1; }
+  .desk__readout { grid-column: 1 / 6; }
+  .desk__list { grid-column: 6 / 13; }
+  .stats__block { grid-column: 1 / 9; }
+  .stats__photo { grid-column: 9 / 13; }
+  .offers__picture { grid-column: 1 / 6; }
+  .offers__list { grid-column: 7 / 13; }
+  .about__facts { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
+  .work__visual { grid-column: 1 / 8; }
+  .work__cluster { grid-column: 8 / 13; }
+  .about__text { grid-column: 1 / -1; }
+}
+
+@media (max-width: 1023px) {
+  .carry__buttons, .carry__bar { display: none; }
+  .carry__row { flex-direction: column; overflow: visible; gap: 64px; cursor: auto; }
+  .moment { flex-basis: auto; width: 100%; min-width: 0; }
+  .moment p { min-height: 0; }
+  .moment:nth-child(odd) figure { width: 72%; margin-top: 24px; }
+  .moment:nth-child(even) figure { width: 58%; margin-left: auto; margin-top: 24px; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 719px) {
+  .nav a:not(.nav__menu) { display: none; }
+  .nav__menu { display: inline-flex; min-height: 44px; align-items: center; }
+  .hero { grid-template-rows: 50% 50%; }
+  .hero__picture img { object-position: 74% 15%; }
+  .hero__band { padding-top: 20px; }
+  .hero__row { flex-direction: column; gap: 16px; }
+  .hero__name { font-size: 21vw; white-space: normal; }
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 12px; }
+  .intro__text { grid-column: 1 / -1; }
+  .intro__text p.lead { text-indent: 0; }
+  .intro__side { grid-column: 1 / -1; margin-top: 56px; grid-template-columns: repeat(10, 1fr); align-items: end; }
+  .intro__note { grid-column: 1 / 5; grid-row: 1; margin-top: 0; }
+  .intro__photo { grid-column: 5 / 11; grid-row: 1; aspect-ratio: 4 / 5; }
+  .desk__readout { grid-column: 1 / -1; position: static; order: 2; margin-top: 48px; }
+  .desk__list { grid-column: 1 / -1; }
+  .desk__figure { font-size: 36vw; }
+  .stats__block { grid-column: 1 / -1; }
+  .stats__block h2 { margin-left: calc(88px + 16px); margin-bottom: 40px; }
+  .stats dl > div { grid-template-columns: 88px 1fr; column-gap: 16px; }
+  .stats__photo { grid-column: 3 / -1; margin-top: 56px; }
+  .offers .grid { display: block; }
+  .offers__picture { position: sticky; top: 0; z-index: 2; aspect-ratio: auto; height: 38svh; margin-inline: calc(var(--m) * -1); }
+  .offers__picture img { object-position: 50% 25%; }
+  .offers__list { padding-top: 40px; padding-bottom: 10vh; }
+  .carry__buttons { display: none; }
+  .carry__row { gap: 16px; }
+  .moment figure { margin-top: var(--drop-s, 48px); }
+  .work .grid { display: block; }
+  .work__visual { width: 110%; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .work__cluster { margin-top: 32px; }
+  .work__cluster figure { width: 70%; margin-left: auto; }
+  .about__portrait { width: 110px; height: 110px; }
+  .about__facts { grid-template-columns: 1fr; }
+  .cta h2 { font-size: 18vw; }
+  .cta__choice { grid-template-columns: 1fr; justify-items: center; gap: 12px; width: 100%; }
+  .cta__choice .button { width: 72%; min-width: 0; }
+  .cta__choice .button:first-child, .cta__choice .button:last-of-type { justify-self: center; }
+  .footer { height: 88svh; }
+  .footer__top { flex-direction: column; }
+  .footer__contact { text-align: left; }
+  .footer__mark { font-size: 17vw; }
+  .footer__legal { flex-direction: column; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a href="/services">Services</a>
+    <a href="/portfolio">Work</a>
+    <a href="/insights">Insights</a>
+    <a href="/faith">Faith &amp; Leadership</a>
+    <a href="/speaking">Speaking</a>
+    <a href="/about">About</a>
+    <a class="nav__menu" href="#footer-links">Menu</a>
+  </nav>
+  <div class="hero__picture">
+    <div class="hero__picture-drift">
+      <picture>
+        <source media="(max-width: 719px)" srcset="img/hero-phone.jpg">
+        <img src="img/hero.jpg" width="2880" height="1100" alt="Edison Ade in a dark suit, lit from the side against a dark room" fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+  <div class="hero__band">
+    <div class="hero__row">
+      <p data-load style="--d:420ms">I help founders whose companies still wait on them build businesses that can think, sell and move on their own.</p>
+      <a class="button" data-load style="--d:520ms" href="/founder-scorecard">Find your bottleneck <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero__name-wrap">
+      <h1 class="hero__name"><span class="line"><span data-line>Edison Ade</span></span></h1>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap" aria-labelledby="intro-h">
+    <div class="grid">
+      <div class="intro__text">
+        <h2 class="head" id="intro-h" data-reveal>Outgrown guesswork</h2>
+        <p class="lead" data-reveal style="--d:90ms">When every important decision still lands on your desk, growth becomes a more expensive version of chaos. The problem is rarely effort. It is the system underneath it.</p>
+        <p data-reveal style="--d:160ms;margin-top:28px;max-width:34rem">Who decides, on what information, and how often. I learned that the expensive way, building seven companies of my own, and it is the first thing we look at together.</p>
+      </div>
+      <div class="intro__side">
+        <figure class="intro__photo shutter"><img src="img/desk.jpg" width="1000" height="1000" alt="Edison at his desk in a waistcoat, a monitor beside him" loading="lazy"></figure>
+        <p class="intro__note small muted" data-reveal style="--d:200ms">Most founders start with the four-minute Scorecard. It names the constraint and gives you three moves for the next seven days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk wrap" aria-labelledby="desk-h">
+    <div class="grid">
+      <div class="desk__readout" aria-live="polite">
+        <p class="desk__figure"><span id="desk-count">0</span><small>of 8</small></p>
+        <p class="desk__verdict lead" id="desk-verdict">Choose every decision that still needs you before it can move.</p>
+        <a class="desk__cta link" href="/founder-scorecard" id="desk-cta">Take the full Scorecard, four minutes</a>
+      </div>
+      <div class="desk__list">
+        <h2 class="head" id="desk-h" data-reveal>What still waits on you?</h2>
+        <p class="muted" data-reveal style="--d:90ms">Be honest about the last thirty days.</p>
+        <ul data-reveal style="--d:180ms">
+          <li><button class="decision" aria-pressed="false"><span>Changing a price or a discount</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>Hiring, or letting someone go</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>An unhappy customer</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>What goes into the product next</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>Any spend above a small limit</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>Which opportunity to chase</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>Marketing before it goes out</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+          <li><button class="decision" aria-pressed="false"><span>What the team works on this week</span><span class="decision__mark" aria-hidden="true"></span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-labelledby="stats-h">
+    <div class="grid">
+      <div class="stats__block">
+        <h2 class="lead" id="stats-h" data-reveal>Built in the real world</h2>
+        <dl>
+          <div data-reveal><dt>7</dt><dd>companies built, so the advice comes from the operator&rsquo;s chair, not the sidelines.</dd></div>
+          <div data-reveal style="--d:70ms"><dt>7,400+</dt><dd>founders trained in how to find the constraint and act on it.</dd></div>
+          <div data-reveal style="--d:140ms"><dt>15</dt><dd>countries reached through that teaching and the companies behind it.</dd></div>
+          <div data-reveal style="--d:210ms"><dt>$5M+</dt><dd>in capital raised alongside the founders I work with.</dd></div>
+        </dl>
+      </div>
+      <figure class="stats__photo shutter"><img src="img/kente.jpg" width="800" height="1000" alt="Edison in a blue and coral patterned shirt, adjusting his collar" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="offers wrap" aria-labelledby="offers-h">
+    <div class="grid">
+      <figure class="offers__picture" aria-hidden="true">
+        <img src="img/sprint.jpg" width="960" height="1200" alt="" class="is-on" data-for="0" loading="lazy">
+        <img src="img/crowdpen-tee.jpg" width="1440" height="1800" alt="" data-for="1" loading="lazy">
+        <img src="img/partner.jpg" width="960" height="1200" alt="" data-for="2" loading="lazy">
+        <img src="img/scorecard.jpg" width="960" height="1200" alt="" data-for="3" loading="lazy">
+        <img src="img/desk-tall.jpg" width="960" height="1200" alt="" data-for="4" loading="lazy">
+        <img src="img/speaking.jpg" width="960" height="1200" alt="" data-for="5" loading="lazy">
+      </figure>
+      <div class="offers__list">
+        <h2 class="head" id="offers-h" data-reveal>Ways to work together</h2>
+        <ul>
+          <li><a class="offer is-active" href="/services" data-i="0"><span class="offer__row"><span class="offer__name">Accelerator Sprint</span><span class="offer__time">Four weeks</span></span><span class="offer__desc"><span><span>For founders with traction and too many priorities. We find the constraint and turn it into one focused 90-day plan. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+          <li><a class="offer" href="/services" data-i="1"><span class="offer__row"><span class="offer__name">MVP Builder</span><span class="offer__time">About eight weeks</span></span><span class="offer__desc"><span><span>For founders who know what must be built. We ship a focused product real customers can use, test and pay for. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+          <li><a class="offer" href="/services" data-i="2"><span class="offer__row"><span class="offer__name">Strategy Partner</span><span class="offer__time">Twelve weeks</span></span><span class="offer__desc"><span><span>For established founders whose company returns to them for every hard call. Judgment moves into the team. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+          <li><a class="offer" href="/founder-scorecard" data-i="3"><span class="offer__row"><span class="offer__name">Founder Bottleneck Scorecard</span><span class="offer__time">Free, four minutes</span></span><span class="offer__desc"><span><span>Find the operating constraint keeping decisions on your desk, with three moves for the next seven days. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+          <li><a class="offer" href="/master-the-system" data-i="4"><span class="offer__row"><span class="offer__name">Master the System</span><span class="offer__time">Free, every Thursday</span></span><span class="offer__desc"><span><span>One precise idea a week for building a company that can think, sell and move without waiting for you. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+          <li><a class="offer" href="/speaking" data-i="5"><span class="offer__row"><span class="offer__name">Speaking</span><span class="offer__time">Keynotes and workshops</span></span><span class="offer__desc"><span><span>For founders, executives, churches and campuses: organisations that don&rsquo;t depend on one person. <span class="arrow" aria-hidden="true">→</span></span></span></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="carry" aria-labelledby="carry-h">
+    <div class="wrap">
+      <div class="carry__top">
+        <div>
+          <h2 class="head" id="carry-h" data-reveal>The Carry System</h2>
+          <p class="muted" data-reveal style="--d:90ms">Moses sat from morning until evening judging every case himself. His father-in-law Jethro saw the bottleneck, and the fix still holds.</p>
+        </div>
+        <div class="carry__buttons">
+          <button type="button" data-dir="-1" aria-label="Previous step"><span aria-hidden="true">←</span></button>
+          <button type="button" data-dir="1" aria-label="Next step"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="carry__bar" aria-hidden="true"><span></span></div>
+    </div>
+    <ol class="carry__row" tabindex="0" aria-label="The Carry System, step by step" style="list-style:none;margin-bottom:0">
+      <li class="moment" style="--drop:72px;--drop-s:40px"><h3>First, find the constraint</h3><p>The one issue making everything else harder to move.</p><figure><img src="img/jethro-1.jpg" width="800" height="1000" alt="Detail: a man presses a paper petition on Moses while the crowd waits" loading="lazy"></figure></li>
+      <li class="moment" style="--drop:132px;--drop-s:64px"><h3>Then, make the trade-off</h3><p>What matters now, and what deliberately waits.</p><figure><img src="img/jethro-2.jpg" width="800" height="1000" alt="Detail: Moses turns away from the petitions to listen" loading="lazy"></figure></li>
+      <li class="moment" style="--drop:88px;--drop-s:32px"><h3>Next, build the system</h3><p>Strategy, product, workflow or rhythm your team can run.</p><figure><img src="img/jethro-3.jpg" width="800" height="1000" alt="Detail: elders and an armoured captain stand ready to take a share of the load" loading="lazy"></figure></li>
+      <li class="moment" style="--drop:144px;--drop-s:56px"><h3>Finally, stay close to reality</h3><p>We keep going until the system holds under pressure.</p><figure><img src="img/jethro-4.jpg" width="800" height="1000" alt="Detail: a woman in red kneels and looks up, waiting her turn" loading="lazy"></figure></li>
+      <li class="moment" style="--drop:104px;--drop-s:48px"><h3>The Jethro Principle</h3><p>&ldquo;Thou art not able to perform it thyself alone.&rdquo; Exodus 18:18. <a class="link" href="/faith#jethro-principle" style="color:var(--ink)">Read the essay</a></p><figure><img src="img/jethro-full.jpg" width="1747" height="1858" alt="Jethro advising Moses, painted by Jan van Bronchorst in 1659" loading="lazy" style="object-position:50% 60%"></figure></li>
+    </ol>
+    <p class="wrap small muted" style="margin-top:24px">Details from Jethro advising Moses, Jan van Bronchorst, 1659.</p>
+  </section>
+
+  <section class="work wrap" aria-labelledby="work-h">
+    <div class="grid">
+      <figure class="work__visual shutter"><img src="img/crowdpen-ui-wide.jpg" width="2000" height="1500" alt="The Crowdpen reading feed, with stories by Edison and other writers" loading="lazy"></figure>
+      <div class="work__cluster">
+        <figure class="shutter" style="--d:150ms"><img src="img/crowdpen-tee-wide.jpg" width="1600" height="1000" alt="Edison in a Crowdpen T-shirt in front of a bookshelf shaped like Africa" loading="lazy"></figure>
+        <h2 class="head" id="work-h" data-reveal>Crowdpen</h2>
+        <p data-reveal style="--d:90ms">A platform where writers publish, grow a readership and take part in paid challenges. Taken from an idea to 1,500 beta users.</p>
+        <a class="link" href="/portfolio" data-reveal style="--d:160ms">See the work <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-h">
+    <div class="grid">
+      <div class="about__facts small">
+        <p><span class="muted">Writes on</span><br><a class="link" href="/faith">Faith &amp; leadership</a></p>
+        <p><span class="muted">Speaks to</span><br><a class="link" href="/speaking">Founders, churches, campuses</a></p>
+        <p><span class="muted">Reach him</span><br><a class="link" href="mailto:ask@buzzedison.com">ask@buzzedison.com</a></p>
+      </div>
+      <div class="about__text">
+        <h2 class="head" id="about-h" data-reveal>Important, not the bottleneck</h2>
+        <p data-reveal style="--d:90ms"><span class="about__portrait"><img src="img/scorecard.jpg" width="960" height="1200" alt="Portrait of Edison Ade" loading="lazy"></span><strong>I&rsquo;m Edison Ade.</strong> I help founders with momentum build what their team can carry.</p>
+        <p class="about__body" data-reveal style="--d:180ms">Building my own ventures taught me what most advice leaves out: decisions are made with imperfect information, systems meet real people, and growth exposes every shortcut. I&rsquo;m also a follower of Jesus, and that shapes the work. Scripture is full of leaders who learned they could not carry everything alone; I believe leaders are called to multiply, not to hoard. <a class="link" href="/about">More about me</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <h2 id="cta-h"><span class="cta__q1">Where do</span> <span class="cta__q2">we start?</span></h2>
+    <div class="cta__choice">
+      <a class="button" href="/founder-scorecard">Take the Scorecard</a>
+      <span class="cta__or">or</span>
+      <a class="button button--light" href="/contact">Start a conversation</a>
+      <p class="cta__after">Bring the decision that keeps following you home. Either way, you leave with the next move named.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="img/footer.jpg" width="2400" height="1500" alt="Edison Ade in a dark suit, black and white" loading="lazy">
+  <div class="footer__top">
+    <nav aria-label="Footer" id="footer-links">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/portfolio">Work</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/founder-scorecard">Scorecard</a></li>
+        <li><a href="/master-the-system">Weekly letter</a></li>
+        <li><a href="/faith">Faith &amp; Leadership</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+    <div class="footer__contact">
+      <h2>Write to me</h2>
+      <p><a href="mailto:ask@buzzedison.com">ask@buzzedison.com</a></p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="footer__mark-wrap"><p class="footer__mark" aria-hidden="true">BuzzEdison</p></div>
+    <div class="footer__legal">
+      <p>&copy; 2026 Edison Ade</p>
+      <p>Painting: Jethro advising Moses, Jan van Bronchorst, 1659. Public domain, via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// reveal once
+(() => {
+  const els = document.querySelectorAll('[data-reveal], .shutter');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
+  // a shutter is clipped to nothing until it opens, so watch its parent instead
+  const watch = new Map();
+  els.forEach(e => { const t = e.classList.contains('shutter') ? e.parentElement : e; if (!watch.has(t)) watch.set(t, []); watch.get(t).push(e); });
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting) { watch.get(en.target).forEach(e => e.classList.add('is-in')); io.unobserve(en.target); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  watch.forEach((_, t) => io.observe(t));
+  addEventListener('load', () => setTimeout(() => els.forEach(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) e.classList.add('is-in'); }), 2500));
+})();
+
+// fit the giant names to the frame
+(() => {
+  const fit = (el) => { el.style.fontSize = ''; const box = el.parentElement.clientWidth; const r = document.createRange(); r.selectNodeContents(el.querySelector('[data-line]') || el); const w = r.getBoundingClientRect().width; if (!w) return; const now = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = (now * box / w * 0.995) + 'px'; };
+  const run = () => {
+    const name = document.querySelector('.hero__name');
+    if (innerWidth > 719) fit(name); else name.style.fontSize = '';
+    fit(document.querySelector('.footer__mark'));
+  };
+  run(); if (document.fonts) document.fonts.ready.then(run); addEventListener('load', run);
+  addEventListener('resize', run);
+})();
+
+// what still waits on you
+(() => {
+  const btns = [...document.querySelectorAll('.decision')];
+  const count = document.getElementById('desk-count');
+  const verdict = document.getElementById('desk-verdict');
+  const lines = [
+    [0, 'Choose every decision that still needs you before it can move.'],
+    [1, 'A few things still route through you. That is normal, and fixable.'],
+    [3, 'Half the company waits on your calendar. That is the founder bottleneck.'],
+    [6, 'Your company moves at the speed of your inbox. This is where we start.']
+  ];
+  const update = () => {
+    const n = btns.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+    count.textContent = n;
+    verdict.textContent = lines.filter(l => n >= l[0]).pop()[1];
+  };
+  btns.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); update(); }));
+})();
+
+// services: active row follows hover, focus and scroll
+(() => {
+  const rows = [...document.querySelectorAll('.offer')];
+  const pics = [...document.querySelectorAll('.offers__picture img')];
+  let current = 0;
+  const set = (i) => { if (i === current) return; current = i; rows.forEach((r, k) => r.classList.toggle('is-active', k === i)); pics.forEach(p => p.classList.toggle('is-on', +p.dataset.for === i)); };
+  rows.forEach((r, i) => { r.addEventListener('mouseenter', () => set(i)); r.addEventListener('focus', () => set(i)); });
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && document.querySelector('.offers__list:hover')) return;
+      const mid = innerWidth < 720 ? innerHeight * 0.6 : innerHeight * 0.5;
+      let best = current, dist = Infinity;
+      rows.forEach((r, i) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + 24 - mid); if (d < dist) { dist = d; best = i; } });
+      const list = document.querySelector('.offers__list').getBoundingClientRect();
+      if (list.top < innerHeight && list.bottom > 0) set(best);
+    });
+  }, { passive: true });
+})();
+
+// carry system: buttons, progress, drag
+(() => {
+  const row = document.querySelector('.carry__row');
+  const bar = document.querySelector('.carry__bar span');
+  const [prev, next] = document.querySelectorAll('.carry__buttons button');
+  const step = () => row.querySelector('.moment').getBoundingClientRect().width + 32;
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const sync = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    const p = max > 0 ? row.scrollLeft / max : 1;
+    bar.style.transform = `scaleX(${Math.max(0.12, row.clientWidth / row.scrollWidth + p * (1 - row.clientWidth / row.scrollWidth))})`;
+    prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft > max - 4;
+    row.closest('.carry').classList.toggle('fits', max <= 4);
+  };
+  prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: smooth }));
+  next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: smooth }));
+  row.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  let down = false, startX = 0, startL = 0, moved = false;
+  row.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startL = row.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) { moved = true; row.classList.add('is-dragging'); } row.scrollLeft = startL - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; row.classList.remove('is-dragging'); if (moved) { const s = step(); row.scrollTo({ left: Math.round(row.scrollLeft / s) * s, behavior: smooth }); } });
+  row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+})();
+
+</script>
+</body>
+</html>

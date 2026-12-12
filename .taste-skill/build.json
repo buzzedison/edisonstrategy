@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3001/",
+ "root": null,
+ "kind": "service",
+ "category": "founder strategy and operating partnership",
+ "primary": "Request a fit call",
+ "rounds": 3,
+ "start": "2026-12-11T21:31:49.624Z",
+ "by": "gate.mjs --start"
+}
